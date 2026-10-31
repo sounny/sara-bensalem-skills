@@ -150,7 +150,7 @@ def audit_pdf(pdf_path):
     has_meso = any(k in full_text for k in ["circulation", "atrium", "elevation", "cross section", "spatial anatomy", "longitudinal"])
     has_micro = any(k in full_text for k in ["1:5", "1:10", "joinery", "millwork", "shadow reveal", "joint creux", "locking pin", "hardware", "reglet"])
     
-    has_enviro_sim = any(k in full_text for k in ["ladybug", "honeybee", "solar radiation", "daylight autonomy", "utci", "thermal comfort", "bioclimatic", "stack effect", "shading coefficient"])
+    has_enviro_sim = any(k in full_text for k in ["ladybug", "honeybee", "solar radiation", "daylight autonomy", "utci", "thermal comfort", "bioclimatic", "stack effect", "shading coefficient", "embodied carbon", "operational carbon", "kgco2e", "kwh/m²", "kwh/m2", "revit insight", "tally"])
     has_diurnal = any(k in full_text for k in ["diurnal", "day/night", "night view", "evening", "lighting study", "lux"])
     
     has_real_world = any(k in full_text for k in ["under construction", "built", "on-site", "supervision", "chantier", "internship", "consultant", "competition", "1st place", "award", "dar al-handasah", "pupr", "cept"])
@@ -207,13 +207,18 @@ def audit_pdf(pdf_path):
     if landscape_count > 0 and portrait_count > 0:
         traps.append(f"Orientation Inconsistency: Mixed layout ({landscape_count} landscape, {portrait_count} portrait) forces reviewer to rotate screen mid-scan.")
         remedies.append("Standardize 100% of spreads to either landscape (16:9 / A4) or portrait.")
+    zero_text_pages = sum(1 for p in pages_data if p["text_length"] == 0)
+    zero_text_ratio = zero_text_pages / max(page_count, 1)
     if avg_text_per_page < 35:
-        if avg_text_per_page == 0 and total_images > 0:
-            traps.append(f"Rasterized / Flattened Portfolio Alert: No embedded OCR or vector text layer detected (0 chars across {page_count} pages). While plates and drawing sheets are present, automated screening and ATS indexing will fail.")
-            remedies.append("Re-export portfolio from InDesign/Illustrator with live searchable text (PDF/X-4 standard) or run Adobe Acrobat OCR text layer recognition to enable automated indexing.")
+        if (avg_text_per_page == 0 or zero_text_ratio >= 0.80) and total_images > 0:
+            traps.append(f"Rasterized / Flattened Portfolio Alert (Antipattern #18): {zero_text_pages}/{page_count} pages ({zero_text_ratio*100:.0f}%) have 0 selectable text characters. While plates and drawing sheets are present, CAD lineweights are blurred and ATS indexing will fail.")
+            remedies.append("Re-export portfolio from InDesign/Revit/AutoCAD with live searchable vector text (PDF/X-4 standard) instead of flattening sheets to raster images.")
         else:
             traps.append("Render Trap Risk: Text layer is almost non-existent (< 35 chars/page). Reviewers will suspect masked constructive incompetence.")
             remedies.append("Add Project Passport metadata blocks, dimension strings, and 1:20 layered constructive callouts.")
+    if any(k in full_text for k in ["project : project name", "client : client name", "drawn by : author", "checked by : checker", "d:\\course\\"]):
+        traps.append("BIM Titleblock Placeholder / Course Path Leak (Antipattern #25): Unedited Revit template defaults ('PROJECT NAME', 'Author') or local course file paths detected.")
+        remedies.append("Populate all Revit Project Information fields, replace third-party course titleblocks with a personal monograph titleblock, and disable file path plot stamps.")
     if not has_wall_sections:
         traps.append("Missing 1:20 Constructive Proof: No detailed wall sections or envelope assembly callouts found.")
         remedies.append("Introduce an Act IV Constructive Proof spread showing 1:20 wall section with continuous thermal breaks.")

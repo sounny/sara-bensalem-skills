@@ -28,7 +28,7 @@ While modern AI coding tools, Python engines, and vector libraries power generat
 │ • Scannable passports    │ • Glaser hygrothermal     │ • Courtyard aspect stereotomy   │
 ├──────────────────────────┼───────────────────────────┼─────────────────────────────────┤
 │ 4. Craft & Joinery       │ 5. Socratic Defense       │ 6. Editorial Prepress Print     │
-│ • 1:5 custom millwork    │ • 22 lethal render traps  │ • Dual-engine Typst + Paged.js  │
+│ • 1:5 custom millwork    │ • 28 lethal render traps  │ • Dual-engine Typst + Paged.js  │
 │ • 3mm shadow reveals     │ • 7 context typologies    │ • PDF/X-4 CMYK press compliance │
 │ • Hardware clearances    │ • 16:9 vector crit sheets │ • TAC ≤ 320%, 3mm print bleeds  │
 └──────────────────────────┴───────────────────────────┴─────────────────────────────────┘
@@ -59,7 +59,7 @@ Craft & Interior Millwork (1:5 Custom Cabinetry / 3mm Shadow Reveals / Hardware 
 Phenomenological Choreography & Sensory Trajectories (Lux / dBA / Volumetric Stereotomy)
        │
        ▼
-Socratic Defense Tribunal & Lethal Render Trap Elimination (22 Traps / 7 Typologies / 5 Personas)
+Socratic Defense Tribunal & Lethal Render Trap Elimination (28 Traps / 7 Typologies / 5 Personas)
        │
        ▼
 Generative Layout & Spatial Systems (Spatial Stitch / 10 Archetypes / Modular Grids)
@@ -81,7 +81,7 @@ Editorial Publishing & Prepress Print Compliance (Typst / Paged.js / PDF/X-4 CMY
 | **Tectonic Envelope** | `constructive-detail` | `grill-my-design` | Assembly preset, custom layer stack | Glaser DIN 4108-3 / EN ISO 13788, ISO 128 lineweights | 1:20 wall section SVG, Glaser U-value curve |
 | **Interior Joinery** | `interior-joinery` | `spatial-stitch` | Preset detail, gap, carcase, leaf, hardware | 3mm shadow reveals, Blum/Hettich 12.8mm cup depth | 1:5 millwork SVG, material triptych swatches |
 | **Spatial Sequence** | `spatial-choreography` | `grill-my-design` | Sequence zones, lux, dBA, heights | $\Delta E = \log_{10} \le 1.8$, $H/W \ge 1.5$ courtyard self-shading | Spatial trajectory curve, courtyard audit SVG |
-| **Socratic Audit** | `grill-my-design` | `portfolio-monograph` | Project statement, drawings, persona | 22 Lethal Render Traps, 7 typologies, 5 personas | 16:9 vector crit sheet, `ask_question` payload |
+| **Socratic Audit** | `grill-my-design` | `portfolio-monograph` | Project statement, drawings, persona | 28 Lethal Render Traps, 7 typologies, 5 personas | 16:9 vector crit sheet, `ask_question` payload |
 | **Spread Generation** | `spatial-stitch` | `portfolio-monograph` | Archetype, format, title, prompt | 10 Archetypes, 8/12/16 col Swiss grid, baseline rhythm | Publication-ready 16:9 vector spread SVG/HTML5 |
 | **Visual Ingestion** | `design-md-extractor` | `spatial-stitch` | Live URL, PDF document | Computed DOM styles, PyMuPDF font/vector quantization | `DESIGN.md`, `design-system.json`, Stitch payload |
 | **Editorial Publishing** | `editorial-studio` | `portfolio-monograph` | Project manifest, content assets | PDF/X-4, FOGRA51/52 CMYK, TAC $\le 320\%$, baseline lock | Press-ready monograph PDF, preflight audit JSON |
@@ -169,7 +169,7 @@ All 10 architectural skills are modular, self-contained packages located under `
 - **Directory**: `skills/grill-my-design/`
 - **Focus**: Socratic architectural design review tribunal and portfolio cross-examination.
 - **Capabilities**:
-  - Rigorous 3-phase Socratic interrogation protocol identifying all 22 lethal render traps.
+  - Rigorous 3-phase Socratic interrogation protocol identifying all 28 lethal render & portfolio traps.
   - 7 context-aware typologies (Civic & Cultural, High-Density Housing, Hospitality & Retreat, Educational & Academic, Heritage Adaptive Reuse, Infrastructure & Transit, High-Rise & Commercial).
   - 5 jury personas: Technical Partner, Academic Theorist, Commercial Developer, Climate Resiliency Auditor, Visual Curator.
   - ANSI-colored terminal CLI, automated defense rescoring, and 16:9 vector SVG crit sheets with tribunal seals.
@@ -283,9 +283,9 @@ Storytelling Vision                            │                              
 
 ---
 
-## ⚠️ The 22 Lethal "3D Render Traps" Autopsy
+## ⚠️ The 28 Lethal "3D Render & Portfolio Traps" Autopsy
 
-Hiring partners and jury chairs reject 75% of applicants due to cosmetic 3D render traps. Our skills detect, flag, and remedy all 22 failure modes:
+Hiring partners and jury chairs reject 75% of applicants due to cosmetic 3D render and publishing traps. Our skills detect, flag, and remedy all 28 failure modes across 58+ international portfolios:
 
 | # | The Lethal Render Trap | Why It Fails in Reality | How to Fix It (The Tectonic Rescue) |
 |:---:|:---|:---|:---|
@@ -311,6 +311,12 @@ Hiring partners and jury chairs reject 75% of applicants due to cosmetic 3D rend
 | **20** | **The Default Consumer PDF Metadata Trap** | Leaving consumer tool stamps ("Canva", "iLovePDF", "Smallpdf") and default export titles ("MY TECH TOGETHER", "Presentation1") in document properties. | Sanitize PDF metadata with Ghostscript or InDesign preflight; inject professional metadata (`Title: First Last - Architectural Portfolio 2026`, `Author`, `Keywords`). |
 | **21** | **The 3D Book Mockup Letterbox Trap** | Embedding spreads inside a photograph or 3D render of an open physical book wastes $\ge 35\%$ of screen real estate and forces double pagination. | Export true 1:1 vector spreads (A4 landscape or 16:9) with full bleed, maximizing display canvas and lineweight resolution. |
 | **22** | **Cover-to-Spread Aspect Ratio Mismatch** | Exporting a vertical cover (0.91 or 1:1.41) alongside horizontal spreads (1.40 or 16:9) causes PDF viewers to jump and rescale erratically. | Unify the entire document on a consistent aspect ratio, designing front and back covers to match the exact geometry of individual spread leaves. |
+| **23** | **The Font Ligature Unicode Corruption Trap** | Uncalibrated PDF virtual printers map OpenType ligatures (`fi`, `fl`, `ff`, `ffi`) to unmapped Cyrillic glyphs (`U+0400` `Ѐ`), producing corrupted text (`OЀce`, `eЀcient`) that fails ATS search. | Configure PDF export driver to embed font subsets with verified `/ToUnicode` CMaps; execute preflight regex audits for Cyrillic/private-use characters in Latin strings. |
+| **24** | **The AI Portfolio Ghostwriter Clone Syndrome** | Identical generic LLM statements (*"Driven by the pursuit of discovery, this body of work is guided by its dialogue with landscape..."*) signal zero genuine design intent and intellectual laziness. | Replace with the Sara Bensalem 3-Line Bespoke Curatorial Thesis defining specific programmatic hypothesis, tectonic/material strategy, and empirical thermodynamic outcome. |
+| **25** | **The Unedited BIM Titleblock & Course Path Leak** | Leaving Revit/CAD template defaults (`PROJECT NAME`, `CLIENT NAME`, `Author`, `Checker`, `Approver`, `XX-XXX`), third-party firm logos (`TRICOR DESIGN GROUP`) with contradictory locations (`Calgary` vs `DUBAI, UAE`), and local course paths (`D:\course\assma\Project 2.rvt`). | Populate all Revit `Project Information` parameters, replace third-party course titleblocks with a bespoke personal monograph titleblock, unify statutory code/location metadata, and disable local file path plot stamps. |
+| **26** | **The Scraped Web Diagram & Imperial/Metric Schism** | Pasting low-resolution watermarked web infographics (*"How does permeable pavement work?"*) or North American imperial details (`1'-6"`, `6" Thick brick work`) onto a metric (`1:100`/`1:200`) project. | Draft bespoke `1:20` constructive wall and roof sections directly from the project's BIM/CAD geometry using consistent metric (`mm`) annotations and verified regional material assemblies. |
+| **27** | **The 90° Sideways Working Plan & Unrounded Area Tag** | Placing vertical `1:100` floor plans rotated `90°` sideways inside `16:9` horizontal slides while headers remain horizontal (`0°`), paired with raw 4-decimal CAD floating-point area strings (`safi 274.8075m²`). | Rotate all orthographic plans so North/grid labels and room tags read horizontally (`0°`), and format area schedule fields to `0.1 m²` or nearest integer precision (`Net Area: 274.8 m²`). |
+| **28** | **The Wrong-Climate Energy Simulation Preset** | Running Revit Insight / Tally / Ladybug energy & embodied carbon tables with default North American `R-13 wood frame wall` or `R-0 metal frame` presets on a reinforced concrete/masonry building in a hot-arid MENA climate. | Calibrate BIM energy model wall/roof constructions to authentic regional assemblies (e.g., `250mm insulated AAC/masonry cavity wall + 50mm XPS, U = 0.45 W/m²K`) before exporting EUI (`kWh/m²`) and Embodied Carbon (`kgCO2e`) schedules. |
 
 ---
 

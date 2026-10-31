@@ -605,6 +605,19 @@ class TestGrillMyDesign(unittest.TestCase):
         self.assertTrue(any(t in [1, 2, 4, 9] for t in trap_ids))
         self.assertEqual(report.verdict, "RENDER TRAP ALERT / SUSPECT CONSTRUCTIBILITY")
 
+    def test_render_traps_23_to_28(self):
+        """Verify detection of newly codified empirical Render & Portfolio Traps (23-28)."""
+        from render_traps import detect_render_traps, RENDER_TRAPS_CATALOG
+        self.assertEqual(len(RENDER_TRAPS_CATALOG), 28)
+        sample_submission = (
+            "Sheet has Project : Project Name and Drawn By : Author with D:\\course\\assma\\project.rvt, "
+            "how does permeable pavement work diagram, sideways floor plan with 274.8075m2, "
+            "and R-13 wood frame wall preset in concrete hospital."
+        )
+        detected_ids = [t.trap_id for t in detect_render_traps(sample_submission)]
+        for expected_id in [25, 26, 27, 28]:
+            self.assertIn(expected_id, detected_ids)
+
     def test_typology_detection(self):
         """Verify context-aware architectural typology detection."""
         tower_text = "45-storey commercial office tower skyscraper in downtown core"

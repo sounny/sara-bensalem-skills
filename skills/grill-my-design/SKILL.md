@@ -26,7 +26,7 @@ sequenceDiagram
     participant Tool as ask_question Modal
 
     User->>Agent: Submit design, portfolio spread, or PDF
-    Agent->>Engine: Phase 1: Rapid Scan & 22 Render Trap Detection
+    Agent->>Engine: Phase 1: Rapid Scan & 28 Render Trap Detection
     Engine-->>Agent: Flag top vulnerabilities & typology profile
     Note over Agent,Tool: MANDATORY STOP & QUESTION (/grill-me Parity)
     Agent->>Tool: Phase 2: Call ask_question with Socratic probes & options
@@ -40,9 +40,9 @@ sequenceDiagram
 
 ---
 
-## 🔍 The 22 Lethal Render Traps Engine
+## 🔍 The 28 Lethal Render & Portfolio Traps Engine
 
-`grill-my-design` automatically scans submissions for the **22 Lethal Render Traps** that destroy architectural credibility:
+`grill-my-design` automatically scans submissions for the **28 Lethal Render & Portfolio Traps** that destroy architectural credibility:
 
 | Trap # | Lethal Render Antipattern | Physical Failure Mechanism | The Tectonic Rescue |
 | :---: | :--- | :--- | :--- |
@@ -68,6 +68,12 @@ sequenceDiagram
 | **#20**| **The Default Consumer PDF Metadata Trap**| Leaving Canva, iLovePDF stamps and default export titles. | Sanitize PDF metadata with Ghostscript; inject professional author tags. |
 | **#21**| **The 3D Book Mockup Letterbox Trap** | Embedding spreads in 3D open book renders wastes 35% canvas. | Export true 1:1 vector spreads with full bleed, maximizing display canvas. |
 | **#22**| **Cover-to-Spread Aspect Ratio Mismatch**| Vertical cover with horizontal spreads causes PDF viewer jumps. | Unify the entire document on a consistent 16:9 widescreen landscape geometry. |
+| **#23**| **Font Ligature Unicode Corruption** | Uncalibrated PDF drivers map ligatures (`fi`, `fl`) to Cyrillic glyphs (`OЀce`). | Embed OpenType font subsets with verified `/ToUnicode` CMaps. |
+| **#24**| **AI Portfolio Ghostwriter Clone** | Canned LLM statements (*"seamlessly blending aesthetics and functionality"*). | Replace with Sara Bensalem 3-Line Bespoke Curatorial Thesis. |
+| **#25**| **Unedited BIM Titleblock & Course Path Leak**| Leaving `PROJECT NAME`, `Author`, `Calgary` vs `DUBAI` schism, & `D:\course\...` stamp.| Populate Revit `Project Information`, use personal titleblock, disable path stamp. |
+| **#26**| **Scraped Web Diagram & Unit Schism** | Pasting watermarked web diagrams or imperial `1'-6"` in a metric project. | Draft bespoke metric `1:20` constructive wall sections from project BIM geometry. |
+| **#27**| **90° Sideways Plan & Unrounded Area Tag**| Placing `1:100` plans rotated `90°` sideways with 4-decimal tags (`274.8075m²`). | Rotate plans to `0°` horizontal reading axis; round area fields to `0.1 m²`. |
+| **#28**| **Wrong-Climate Energy Simulation Preset**| Using default `R-13 wood frame wall` presets in a MENA concrete building EUI table. | Calibrate BIM energy model to regional concrete/masonry assemblies ($U \le 0.45$). |
 
 ---
 

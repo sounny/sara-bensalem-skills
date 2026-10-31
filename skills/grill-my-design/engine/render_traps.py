@@ -454,6 +454,121 @@ RENDER_TRAPS_CATALOG: Dict[int, RenderTrapDefinition] = {
             "I corrected the cover template to match the widescreen landscape grid of the case study leaves."
         ],
         remediation_command='python "skills/spatial-stitch/scripts/spatial_stitch.py" generate --archetype THE_PASSPORT --output unified_cover.svg'
+    ),
+    23: RenderTrapDefinition(
+        trap_id=23,
+        title="The Font Ligature Unicode Corruption Trap",
+        dimension="Recruiter Trust & 15-Second Ergonomics",
+        persona="hiring_director",
+        severity="CRITICAL",
+        regex_triggers=[
+            r"\b(ligature corruption|cyrillic glyph|unicode corruption|unmapped glyph|oЀce|eЀcient)\b"
+        ],
+        failure_mechanism="Uncalibrated PDF print drivers map OpenType ligatures (fi, fl, ff, ffi) to unmapped Cyrillic glyphs (U+0400), breaking ATS search and corrupting words.",
+        interrogation_question="Your PDF text layer contains corrupted Unicode glyphs where OpenType ligatures (fi, fl, ffi) were mapped to Cyrillic characters. How will your portfolio pass automated ATS keyword indexing?",
+        recommended_defense="(Recommended) We configured the PDF/X-4 export driver to embed complete OpenType font subsets with verified /ToUnicode CMaps and passed preflight regex validation.",
+        alternative_defenses=[
+            "We disabled non-standard discretionary ligatures in paragraph styles and re-exported with embedded Inter/Neue Haas Grotesk subsets.",
+            "The text encoding was verified using PyMuPDF preflight extraction to ensure 100% ASCII/UTF-8 searchability.",
+            "I will re-export the document using InDesign's native Adobe PDF Print engine instead of a virtual print driver."
+        ],
+        remediation_command='python "skills/editorial-studio/preflight/audit_publication.py" --pdf monograph.pdf'
+    ),
+    24: RenderTrapDefinition(
+        trap_id=24,
+        title="The AI Portfolio Ghostwriter Clone Syndrome",
+        dimension="Recruiter Trust & 15-Second Ergonomics",
+        persona="hiring_director",
+        severity="MODERATE",
+        regex_triggers=[
+            r"\b(driven by the pursuit of discovery|guided by its dialogue with landscape|seamlessly blending aesthetics and functionality|symbiotic relationship between)\b"
+        ],
+        failure_mechanism="Generic LLM boilerplate statements ('dialogue with landscape', 'seamlessly blending aesthetics and functionality') signal intellectual laziness and zero authentic design thesis.",
+        interrogation_question="Your introductory statement uses canned AI boilerplate ('seamlessly blending aesthetics and functionality') seen in hundreds of submissions. What is your actual quantitative tectonic and programmatic thesis?",
+        recommended_defense="(Recommended) We replaced generic prose with a 3-line Bespoke Curatorial Thesis stating the exact programmatic hypothesis, structural/material system, and verified thermodynamic outcome.",
+        alternative_defenses=[
+            "Every project introduction states specific site constraints, structural span geometry, and measurable environmental performance metrics.",
+            "We eliminated poetic filler in favor of scannable Project Passport specifications and empirical performance data.",
+            "I will rewrite the curatorial statement to reflect the concrete structural and spatial challenges of the site."
+        ],
+        remediation_command='python "skills/spatial-stitch/scripts/spatial_stitch.py" generate --archetype THE_PASSPORT --output bespoke_thesis.svg'
+    ),
+    25: RenderTrapDefinition(
+        trap_id=25,
+        title="The Unedited BIM Titleblock & Course Path Leak",
+        dimension="Recruiter Trust & 15-Second Ergonomics",
+        persona="hiring_director",
+        severity="FATAL",
+        regex_triggers=[
+            r"\b(project : project name|client : client name|drawn by : author|checked by : checker|approved by : approver|job no\.? : xx-xxx)\b",
+            r"\b(d:\\course\\|tricor design group.*?dubai|calgary.*?dubai)\b"
+        ],
+        failure_mechanism="Leaving default Revit template placeholders ('PROJECT NAME', 'Author', 'Checker'), third-party firm logos with contradictory locations (Calgary Code + Dubai Location), and local course file paths ('D:\\course\\...\\Project.rvt') destroys professional credibility.",
+        interrogation_question="Your BIM working sheets display 'PROJECT NAME', 'CLIENT NAME', 'Drawn By: Author', a local course path ('D:\\course\\...'), and pair an Alberta building code note with 'Dubai, UAE'. Why are unedited training templates in your professional portfolio?",
+        recommended_defense="(Recommended) We populated all Revit Project Information parameters, replaced third-party course titleblocks with a bespoke personal BIM monograph titleblock, unified statutory code/location metadata, and disabled local file path plot stamps.",
+        alternative_defenses=[
+            "All sheet parameters (Project Name, Client, Drawn By, Scale, Sheet Number) are dynamically bound to verified Revit shared parameters.",
+            "Training exercises are explicitly credited under an Academic BIM Standards header with consistent regional building code references.",
+            "I will sanitize all titleblock parameters and remove the local file path stamp before re-plotting to vector PDF."
+        ],
+        remediation_command='python "skills/portfolio-monograph/scripts/portfolio_forensic_linter.py" portfolio.pdf'
+    ),
+    26: RenderTrapDefinition(
+        trap_id=26,
+        title="The Scraped Web Diagram & Imperial/Metric Schism",
+        dimension="Constructive Proof & 1:20 Detailing",
+        persona="constructive_lead",
+        severity="CRITICAL",
+        regex_triggers=[
+            r"\b(scraped web diagram|watermarked diagram|how does permeable pavement work|imperial detail in metric|1'-6\" in metric)\b"
+        ],
+        failure_mechanism="Pasting low-resolution watermarked web infographics or North American imperial details (1'-6\", 6\" brick) into a metric (1:100/1:200) building section exposes an inability to detail one's own envelope.",
+        interrogation_question="Your 3D building section pastes third-party web diagrams with commercial watermarks and imperial foot-inch dimensions (1'-6\") alongside metric 1:200 plans. Why did you not draft a bespoke metric 1:20 wall section of your own facade?",
+        recommended_defense="(Recommended) We drafted bespoke 1:20 constructive wall and green-roof sections directly from our project BIM model using calibrated metric (mm) callouts and ISO 128 lineweights.",
+        alternative_defenses=[
+            "All envelope callouts are authored natively in CAD/Revit with unified millimeter dimensions, U-value calculations, and manufacturer system codes.",
+            "We replaced generic stock diagrams with project-specific GRC Mashrabiya bracket and curtain-wall thermal break details.",
+            "I will remove the third-party reference graphics and draft native metric 1:20 construction details."
+        ],
+        remediation_command='python "skills/constructive-detail/scripts/wall_section_builder.py" --assembly commercial_curtain --output wall_section_1_20.svg'
+    ),
+    27: RenderTrapDefinition(
+        trap_id=27,
+        title="The 90° Sideways Working Plan & Unrounded Area Tag",
+        dimension="Spatial Anatomy & Accessibility",
+        persona="spatial_chair",
+        severity="CRITICAL",
+        regex_triggers=[
+            r"\b(sideways floor plan|90 degree rotated plan|rotated working drawing|unrounded area|274\.8075m)\b"
+        ],
+        failure_mechanism="Placing vertical 1:100 floor plans sideways (90° rotated) inside horizontal 16:9 slides while headers remain horizontal, paired with raw 4-decimal CAD area strings ('274.8075m²'), ruins scan ergonomics.",
+        interrogation_question="Your working drawing floor plans are rotated 90 degrees sideways relative to the page headers, and room tags display raw 4-decimal floating-point numbers ('274.8075m²'). How is a technical reviewer supposed to read this sheet?",
+        recommended_defense="(Recommended) We oriented all orthographic plans horizontally (0° reading axis) synchronized with the page header, and formatted all CAD/Revit area tags to 0.1 m² precision.",
+        alternative_defenses=[
+            "All working drawing sheets maintain consistent North-up horizontal typography and rounded Net Internal Area (NIA) schedules.",
+            "We expanded the working drawing package to pair properly oriented 1:100 floor plans with 1:50 sections and door/window schedules.",
+            "I will rotate the floor plans to match the horizontal slide orientation and round all area fields to one decimal place."
+        ],
+        remediation_command='python "skills/spatial-anatomy/scripts/plan_compliance_engine.py" --output plan_1_100_pmr.svg'
+    ),
+    28: RenderTrapDefinition(
+        trap_id=28,
+        title="The Wrong-Climate Energy Simulation Preset",
+        dimension="Bioclimatic & Environmental Rigor",
+        persona="environmental",
+        severity="CRITICAL",
+        regex_triggers=[
+            r"\b(r-13 wood frame wall|r-0 metal frame wall|wrong climate preset|wood frame preset in concrete)\b"
+        ],
+        failure_mechanism="Running Revit Insight / Tally / Ladybug energy and embodied carbon simulations with default North American 'R-13 wood frame wall' presets on a reinforced concrete/masonry building in a hot-arid MENA climate invalidates the thermodynamic results.",
+        interrogation_question="Your hospital energy and carbon table reports an EUI reduction to 306.37 kWh/m², but the simulation inputs specify 'R-13 wood frame wall' for a multi-storey concrete hospital in Egypt. How can we trust your EUI numbers when the envelope assembly is physically wrong?",
+        recommended_defense="(Recommended) We calibrated the BIM energy model to authentic regional thermal assemblies (250mm insulated AAC/masonry cavity wall with 50mm XPS insulation, U = 0.45 W/m²K, SHGC = 0.23) before computing EUI and Embodied Carbon.",
+        alternative_defenses=[
+            "All energy simulation inputs are bound to the actual physical thermal resistance (R-value) and thermal mass of the reinforced concrete and GRC facade layers.",
+            "We re-typeset the Revit Insight/Tally telemetry into a crisp vector comparison table documenting baseline vs. high-performance MENA envelope assemblies.",
+            "I will re-run the energy model overriding the default Revit wood-frame template with our actual insulated masonry/concrete wall assembly."
+        ],
+        remediation_command='python "skills/bioclimatic-flows/scripts/bioclimatic_calculator.py" --zone hot_arid_aswan --output bioclimatic_flow_plate.svg'
     )
 }
 
