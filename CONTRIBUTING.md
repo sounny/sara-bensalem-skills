@@ -6,7 +6,7 @@ This studio documents craft and place-led architecture for people and for agents
 
 Read `AGENTS.md` and the skill page you are touching. The README "Start here" section and `docs/verified-commands.md` show commands that were run, with the output they printed.
 
-There is no `LICENSE` file. Do not add one. The owner has not chosen a license.
+The README states MIT License, and the badge links to a `LICENSE` file. That file is not in the tree. Do not add a `LICENSE` file, and do not edit the README license lines.
 
 Do not deploy the studio site, and do not edit hosting configuration under `web/` (including `firebase.json` and `.firebaserc`).
 

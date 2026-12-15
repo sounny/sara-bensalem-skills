@@ -27,7 +27,7 @@ Author: Sara Bensalem, sara@sarabensalem.com.
 | `web/` | Site assets and Firebase hosting for the studio site |
 | `gemini_manifest.json` | Gemini skill manifest at the repository root |
 
-There is no `LICENSE` file in the tree. Do not add one.
+There is no `LICENSE` file in the tree. Do not add one. The README states MIT License and the badge links to `LICENSE`. Leave those README lines as they are.
 
 `python3` on the check machine was Python 3.12.3. The name `python` was not on `PATH`. Command examples already in `README.md` and the skill pages use `python` or slash-command syntax. Leave those blocks in place. New examples should use a command that has been run, and should say which interpreter was used.
 
@@ -61,7 +61,7 @@ Run from the repository root so the relative script paths resolve. Write outputs
 
 The checked commands, exit codes, and excerpts are in `docs/verified-commands.md` and at the bottom of each `SKILL.md`.
 
-Packages imported by the commands that needed them:
+Packages imported by the commands that needed them. Pydantic is required by the design tribunal (`skills/grill-my-design/engine/models.py` imports it) and by Spatial Stitch. PyMuPDF, Pillow, and numpy are required by the PDF, image, and preflight commands:
 
 ```bash
 python3 -m pip install --user 'PyMuPDF>=1.23.0' Pillow numpy pydantic
@@ -85,7 +85,7 @@ Starting `skills/spatial-stitch/engine/server.py` on 2026-12-15 exited 1 with `N
 - Do not remove, correct, or reword existing claims, including counts, capabilities, and standards. When the code and a claim disagree, leave the claim and list the disagreement in the pull request description.
 - Do not invent results, example outputs, testimonials, metrics, or data. Paste output from a command you ran. If you did not run it, write **NOT AVAILABLE**.
 - Keep the positioning: craft and place-led architecture x AI. Do not add marketing claims, pricing, enrollment, or course information.
-- Do not add a `LICENSE` file.
+- Do not add a `LICENSE` file. The README states MIT License. Leave that statement in place.
 - Do not deploy, and do not edit hosting or deploy configuration for skills.sarabensalem.com (`web/firebase.json`, `web/.firebaserc`, and the rest of the hosting setup).
 - Tests, CI, `mcp-server/`, and skill manifests are being worked on separately. Do not change code in those areas as part of documentation work.
 - Open a pull request. Do not merge it.

@@ -25,7 +25,7 @@ cd sara-bensalem-skills
 
 On the machine where these steps were checked (2026-12-15), `python3` was Python 3.12.3 and `python` was not on `PATH`. The command blocks later in this file use `python`. Use whichever name points at Python 3 on your machine. The checked commands below use `python3`.
 
-The drawing CLIs for wall sections, plans, bioclimatic plates, joinery, monograph spreads, spatial journeys, and the design tribunal run on the Python standard library. PDF audit, PDF token extraction, image token extraction, preflight, and Spatial Stitch need extra packages. This install was run before those commands:
+The drawing CLIs for wall sections, plans, bioclimatic plates, joinery, monograph spreads, and spatial journeys run on the Python standard library. The design tribunal imports Pydantic (`skills/grill-my-design/engine/models.py`). PDF audit, PDF token extraction, image token extraction, preflight, and Spatial Stitch need the other packages in this install. The install was run before those commands, including the tribunal:
 
 ```bash
 python3 -m pip install --user 'PyMuPDF>=1.23.0' Pillow numpy pydantic

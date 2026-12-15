@@ -2,7 +2,7 @@
 
 Commands below were run from the repository root on 2026-12-15. Interpreter: `python3`, Python 3.12.3. The name `python` was not on `PATH`. `typst` and `pagedjs-cli` were not on `PATH`.
 
-Packages installed before the PDF, image, preflight, and Spatial Stitch commands:
+Packages installed before the PDF, image, preflight, Spatial Stitch, and design-tribunal commands. The tribunal needs Pydantic because `skills/grill-my-design/engine/models.py` imports it. Wall sections, plans, bioclimatic plates, joinery, monograph spreads, and spatial journeys do not:
 
 ```bash
 python3 -m pip install --user 'PyMuPDF>=1.23.0' Pillow numpy pydantic
@@ -170,6 +170,14 @@ python3 skills/portfolio-monograph/scripts/portfolio_forensic_linter.py \
 Exit code 0. The JSON includes `"page_count": 1`, `"verdict": "CLEAN"`, `"estimated_base_score": 80.0`, and a deduction `[-10.0, "Insufficient depth (1 pages < 10 pages)"]`.
 
 ## grill-my-design
+
+`engine/models.py` imports `pydantic`. The run below happened after Pydantic 2.14.4 was installed. With user site-packages hidden, `PYTHONNOUSERSITE=1 python3 skills/grill-my-design/engine/cli.py --help` exited 1 and ended at:
+
+```text
+File "/workspace/skills/grill-my-design/engine/models.py", line 7, in <module>
+    from pydantic import BaseModel, Field
+ModuleNotFoundError: No module named 'pydantic'
+```
 
 ```bash
 python3 skills/grill-my-design/engine/cli.py \
