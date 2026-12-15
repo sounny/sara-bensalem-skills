@@ -210,6 +210,20 @@ class TestEachMcpTool(unittest.TestCase):
         })
         self.assertEqual(result["compliance_status"], "NON_COMPLIANT")
         self.assertEqual(result["metrics"]["travel_distance_m"]["status"], "FAIL")
+        with tempfile.TemporaryDirectory() as tmp:
+            plate = os.path.join(tmp, "plan.svg")
+            drawn = server.handle_call_tool("validate_pmr_and_egress", {
+                "door_clear_width": 920,
+                "vestibule_diameter": 1600,
+                "travel_distance_m": 40,
+                "output_path": plate,
+            })
+            self.assertEqual(drawn["compliance_status"], "NON_COMPLIANT")
+            with open(plate, "r", encoding="utf-8") as handle:
+                svg = handle.read()
+            self.assertIn("NON-COMPLIANT", svg)
+            self.assertIn("40M TO EXIT", svg)
+            self.assertNotIn("FULL COMPLIANCE", svg)
 
     def test_bioclimatic_flows_and_unknown_zone(self):
         unknown = server.handle_call_tool("calculate_bioclimatic_flows", {"climate_zone": "mars"})
@@ -218,11 +232,17 @@ class TestEachMcpTool(unittest.TestCase):
             out = os.path.join(tmp, "bio.svg")
             result = server.handle_call_tool("calculate_bioclimatic_flows", {
                 "climate_zone": "temperate_strasbourg",
+                "window_height_m": 4.0,
                 "output_path": out,
             })
             self.assertIn("summer_solstice_noon", result)
             self.assertIn("diurnal_lag_hours", result)
+            self.assertEqual(result["window_height_m"], 4.0)
             self.assertTrue(os.path.isfile(out))
+            with open(out, "r", encoding="utf-8") as handle:
+                svg = handle.read()
+            self.assertIn(f"Optimal Brise-Soleil Overhang: {result['optimal_overhang_m']} m (window 4 m)", svg)
+            self.assertIn(f"D = {result['optimal_overhang_m']}M OVERHANG", svg)
 
     def test_joinery_and_unknown_detail(self):
         unknown = server.handle_call_tool("generate_1_5_joinery", {"detail_type": "nailed_glulam"})

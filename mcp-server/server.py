@@ -394,7 +394,10 @@ def handle_pmr_audit(door_clear, vestibule_dia, corridor_w=1600, hesitation_w=24
             door_clear, vestibule_dia, corridor_w, hesitation_w, travel_distance_m=travel_distance_m
         )
         if output_path:
-            generate_plan_svg(output_path, door_clear, vestibule_dia, corridor_w)
+            generate_plan_svg(
+                output_path, door_clear, vestibule_dia, corridor_w,
+                hesitation_w=hesitation_w, travel_distance_m=travel_distance_m
+            )
             report["svg_generated"] = output_path
         return report
     except Exception as e:
@@ -583,7 +586,7 @@ def dispatch_tool(tool_name, arguments):
         out = arguments.get("output_path", "bioclimatic_flow_plate.svg")
         if not isinstance(out, str) or not out.strip():
             return runtime.tool_error("output_path must be a non-empty string when provided.")
-        generate_bioclimatic_svg(out, climate_key=zone, custom_lat=lat)
+        generate_bioclimatic_svg(out, climate_key=zone, custom_lat=lat, window_height_m=window_h)
         return {
             "status": "success",
             "climate_zone": zone,
