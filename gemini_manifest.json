@@ -10,6 +10,12 @@
         "type": "markdown",
         "path": "G:\\My Drive\\Projects\\sara-bensalem-skills\\docs\\deep_research_comprehensive_taxonomy_of__report_1788549776.md"
       }
+    ],
+    "studio_mcp_tools": [
+      {
+        "name": "list_sara_skills",
+        "description": "Studio registry tool on the MCP server. Returns the ten architectural skills and the tool names each one exposes."
+      }
     ]
   },
   {
@@ -233,6 +239,10 @@
         "description": "Models phenomenological spatial trajectories across luminance lux levels, acoustic dBA, volumetric compression ratios, and evocative naming."
       },
       {
+        "name": "generate_spatial_journey",
+        "description": "Alias of model_spatial_journey."
+      },
+      {
         "name": "audit_courtyard_shading",
         "description": "Calculates subtractive courtyard aspect ratios (H/W) and verifies self-shading microclimates."
       }
@@ -291,6 +301,22 @@
       {
         "name": "audit_spread",
         "description": "Audits spread layouts against Swiss grid rules and anti-render-trap constraints."
+      },
+      {
+        "name": "generate_spatial_stitch_spread",
+        "description": "Alias that writes one spatial-stitch SVG without a stored project id."
+      },
+      {
+        "name": "generate_monograph_spread",
+        "description": "Alias of generate_spatial_stitch_spread."
+      },
+      {
+        "name": "audit_spatial_spread",
+        "description": "Alias that audits a loose SVG file rather than a stored spread id."
+      },
+      {
+        "name": "audit_monograph_spread",
+        "description": "Alias of audit_spatial_spread."
       }
     ],
     "cli_commands": [
@@ -324,6 +350,18 @@
       {
         "name": "extract_design_web",
         "description": "Crawls live web architectures using headless Playwright to reverse-engineer design tokens into DESIGN.md."
+      },
+      {
+        "name": "extract_design_system_pdf",
+        "description": "Alias of extract_design_pdf."
+      },
+      {
+        "name": "extract_design_tokens",
+        "description": "Extracts palette and WCAG contrast tokens from a local image."
+      },
+      {
+        "name": "prepare_stitch_payloads",
+        "description": "Builds Stitch upload payloads from a local DESIGN.md. Does not call Stitch."
       }
     ],
     "cli_commands": [
@@ -340,7 +378,9 @@
       {"type": "markdown", "path": "skills/design-md-extractor/SKILL.md"},
       {"type": "manifest", "path": "skills/design-md-extractor/manifest.json"},
       {"type": "python", "path": "skills/design-md-extractor/scripts/extract_from_pdf.py"},
-      {"type": "python", "path": "skills/design-md-extractor/scripts/extract_from_web.py"}
+      {"type": "python", "path": "skills/design-md-extractor/scripts/extract_from_web.py"},
+      {"type": "python", "path": "skills/design-md-extractor/scripts/extract_from_image.py"},
+      {"type": "python", "path": "skills/design-md-extractor/scripts/stitch_bridge.py"}
     ]
   },
   {
@@ -361,6 +401,14 @@
       {
         "name": "preflight_audit",
         "description": "Automated prepress compliance auditor verifying PDF/X-4 conformance, FOGRA51/52 CMYK, Total Area Coverage (TAC <= 320%), 3mm bleeds, font subsetting, and AABB collision linting."
+      },
+      {
+        "name": "compile_publication_monograph",
+        "description": "Alias of compile."
+      },
+      {
+        "name": "audit_publication_preflight",
+        "description": "Alias of preflight_audit."
       }
     ],
     "cli_commands": [

@@ -6,5 +6,27 @@
   "commands": [
     "/extract-design-web",
     "/extract-design-pdf"
+  ],
+  "tools": [
+    {
+      "name": "extract_design_pdf",
+      "description": "Extracts design tokens, typography, palettes, and layout rules from PDF monographs into DESIGN.md."
+    },
+    {
+      "name": "extract_design_system_pdf",
+      "description": "Alias of extract_design_pdf. Same PDF design-system extraction."
+    },
+    {
+      "name": "extract_design_web",
+      "description": "Crawls one live http(s) page with Playwright and returns computed design tokens. Errors when Playwright or Chromium is unavailable."
+    },
+    {
+      "name": "extract_design_tokens",
+      "description": "Extracts a palette, WCAG contrast, and DESIGN.md text from a local image via extract_from_image.py."
+    },
+    {
+      "name": "prepare_stitch_payloads",
+      "description": "Builds Stitch upload payloads from a local DESIGN.md via stitch_bridge.py. Does not call Stitch."
+    }
   ]
 }

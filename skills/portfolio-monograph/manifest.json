@@ -22,6 +22,14 @@
     {
       "name": "portfolio_forensic_linter",
       "description": "Forensic PDF linter detecting Antipatterns #18 (flattened rasters), #19 (metadata copy-paste), #20 (consumer metadata stamps), and inverted technical sheets."
+    },
+    {
+      "name": "list_portfolio_looks",
+      "description": "Lists calibrated empirical aesthetic and typographical looks with color palettes and font pairings from portfolio_looks_library.json."
+    },
+    {
+      "name": "get_architectural_movement",
+      "description": "Retrieves movement taxonomy data including tectonic attributes, detailing rules, and spatial philosophy."
     }
   ],
   "commands": [
