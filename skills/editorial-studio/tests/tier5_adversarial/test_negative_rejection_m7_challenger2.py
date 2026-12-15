@@ -42,6 +42,26 @@ from engine.compile import compile_document
 from preflight.audit_publication import audit_pdf, MM_TO_PT
 
 
+def ensure_example_monograph_pdf(pdf_name: str, source_name: str, engine: str) -> str:
+    """Return an example monograph PDF, compiling it when the file is not in the tree.
+
+    Example PDFs match the gitignore rule for ``*.pdf``, so a fresh clone does not
+    contain them. The committed sources are ``source.typ`` and ``source.html``.
+    """
+    monograph_dir = os.path.join(PROJECT_ROOT, "examples", "monograph")
+    pdf_path = os.path.join(monograph_dir, pdf_name)
+    if os.path.isfile(pdf_path) and os.path.getsize(pdf_path) > 0:
+        return pdf_path
+    source_path = os.path.join(monograph_dir, source_name)
+    compile_document(
+        input_path=source_path,
+        output_path=pdf_path,
+        engine=engine,
+        bleed="3mm",
+    )
+    return pdf_path
+
+
 class TestE2EWorkflowVerification(unittest.TestCase):
     """
     End-to-End Workflow Verification for fresh custom documents:
@@ -259,8 +279,8 @@ class TestProductionMonographStress(unittest.TestCase):
     """
 
     def setUp(self):
-        self.typst_pdf = os.path.join(PROJECT_ROOT, "examples", "monograph", "monograph_typst.pdf")
-        self.pagedjs_pdf = os.path.join(PROJECT_ROOT, "examples", "monograph", "monograph_pagedjs.pdf")
+        self.typst_pdf = ensure_example_monograph_pdf("monograph_typst.pdf", "source.typ", "typst")
+        self.pagedjs_pdf = ensure_example_monograph_pdf("monograph_pagedjs.pdf", "source.html", "pagedjs")
         self.assertTrue(os.path.isfile(self.typst_pdf), f"Missing monograph_typst.pdf: {self.typst_pdf}")
         self.assertTrue(os.path.isfile(self.pagedjs_pdf), f"Missing monograph_pagedjs.pdf: {self.pagedjs_pdf}")
 

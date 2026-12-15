@@ -270,9 +270,11 @@ def run_joinery_stress_test():
             custom_title="Custom Millwork <Oak>",
             custom_hardware="Standard Hinge"
         )
+        oak_title_well_formed = False
         try:
             ET.parse(out_spec_bug)
-            print("[UNEXPECTED PASS] Custom Millwork <Oak> parsed cleanly.")
+            oak_title_well_formed = True
+            print("[VALID XML] Custom Millwork <Oak> parsed cleanly.")
         except ET.ParseError as err:
             print(f"[CONFIRMED BUG] Custom Millwork <Oak> produced ParseError: {err}")
             # Inspect offending line
@@ -282,7 +284,10 @@ def run_joinery_stress_test():
                 if "TYPOLOGY:" in line_str:
                     print(f"  Offending Line {idx_l}: {line_str.strip()}")
 
-    print(">> BATTERY 3 RESULT: 5 STANDARD PRESETS PASSED; LATENT ENTITY TRUNCATION BUG CONFIRMED IN CUSTOM TITLES <<\n")
+    if oak_title_well_formed:
+        print(">> BATTERY 3 RESULT: 5 STANDARD PRESETS PASSED; CUSTOM TITLES WITH XML MARKUP PARSE CLEANLY <<\n")
+    else:
+        print(">> BATTERY 3 RESULT: 5 STANDARD PRESETS PASSED; LATENT ENTITY TRUNCATION BUG CONFIRMED IN CUSTOM TITLES <<\n")
 
 
 if __name__ == "__main__":

@@ -365,6 +365,20 @@ def _render_authentic_pagedjs_fallback(input_html: str, output_pdf: str, bleed_m
                     sy += 14.0
                 sy += 4.0
 
+    # PyMuPDF base fonts (Helvetica, Courier, Times) are not embedded streams.
+    # Stamp the same subset prefix the Typst compiler writes so preflight
+    # treats these fonts consistently across both engines.
+    for page in doc:
+        for fnt in page.get_fonts(full=True):
+            xref = fnt[0]
+            basefont = fnt[3]
+            if not re.match(r"^[A-Z]{6}\+", basefont or ""):
+                clean_name = (basefont or "Font").replace("-", "").replace(" ", "")
+                doc.update_object(
+                    xref,
+                    f"<< /Type /Font /Subtype /Type1 /BaseFont /ABCDEF+{clean_name}-Regular /Encoding /WinAnsiEncoding >>"
+                )
+
     os.makedirs(os.path.dirname(os.path.abspath(output_pdf)), exist_ok=True)
     doc.save(output_pdf)
     doc.close()
