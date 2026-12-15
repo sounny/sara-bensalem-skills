@@ -172,3 +172,18 @@ python -m engine.cli --text "Museum with stone cantilever slab" --interactive
 # Full programmatic JSON report export
 python -m engine.cli --text "Waterfront boardwalk over lake" --json
 ```
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3).
+
+```bash
+python3 skills/grill-my-design/engine/cli.py \
+  --text "Cantilevered glass library over a river with zero interior columns" \
+  --persona technical --typology cultural_museum \
+  --svg /tmp/sara-verify/crit.svg --title "River Library"
+```
+
+Exit code 1. The report printed `VERDICT: RENDER TRAP ALERT / SUSPECT CONSTRUCTIBILITY`, `SCORE: 55 / 100 (Pre-defense: 55)`, `TYPOLOGY: CULTURAL_MUSEUM`, and wrote the SVG. The process printed `18561 bytes`; `wc -c` reported 18584. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).

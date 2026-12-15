@@ -12,6 +12,101 @@
 
 ---
 
+## Start here
+
+This section is a way in. The philosophy, capability matrix, skill write-ups, rubric, trap autopsy, CLI reference, MCP catalog, and test notes below are unchanged.
+
+Work from a clone of this repository:
+
+```bash
+git clone https://github.com/sounny/sara-bensalem-skills.git
+cd sara-bensalem-skills
+```
+
+On the machine where these steps were checked (2026-12-15), `python3` was Python 3.12.3 and `python` was not on `PATH`. The command blocks later in this file use `python`. Use whichever name points at Python 3 on your machine. The checked commands below use `python3`.
+
+The drawing CLIs for wall sections, plans, bioclimatic plates, joinery, monograph spreads, spatial journeys, and the design tribunal run on the Python standard library. PDF audit, PDF token extraction, image token extraction, preflight, and Spatial Stitch need extra packages. This install was run before those commands:
+
+```bash
+python3 -m pip install --user 'PyMuPDF>=1.23.0' Pillow numpy pydantic
+```
+
+After that install, `python3 -c` reported Pillow 13.0.0, numpy 1.26.4, pydantic 2.14.4, and PyMuPDF 2.2.
+
+### First drawing
+
+From the repository root:
+
+```bash
+python3 skills/constructive-detail/scripts/wall_section_builder.py \
+  --assembly granite_hemp \
+  --name "Section A-A: Exterior Monocoque" \
+  --output /tmp/sara-verify/wall_section.svg \
+  --json
+```
+
+Exit code 0. The JSON begins:
+
+```json
+{
+  "u_val": 0.241,
+  "total_thick_mm": 555,
+  "r_tot": 4.155,
+  "sd_tot": 43.51,
+  "has_condensation": true,
+  "max_risk_pa": 84.3,
+  "condensate_mass_g_m2": 12.2,
+  "din_4108_limit_g_m2": 500.0,
+  "din_4108_pass": true
+}
+```
+
+The same object continues with an `interfaces` array. The SVG is 12095 bytes and starts with `<svg viewBox="0 0 1440 1000"`. Change `/tmp/sara-verify/` to any directory you can write.
+
+### Connect the MCP server
+
+The configuration blocks in [Model Context Protocol (MCP) Server Integration](#-model-context-protocol-mcp-server-integration) still show how Claude Desktop, Antigravity, and Cursor launch `mcp-server/server.py`. The process reads one JSON object per line on stdin and writes one JSON object per line on stdout.
+
+This handshake was run from the repository root:
+
+```bash
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"docs-check","version":"0"}}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"audit_courtyard_shading","arguments":{"courtyard_height":12,"courtyard_width":6}}}' \
+  | python3 mcp-server/server.py
+```
+
+Exit code 0. The first response result was:
+
+```json
+{"protocolVersion": "2024-11-05", "serverInfo": {"name": "sara-bensalem-skills", "version": "1.1.0"}, "capabilities": {"tools": {}}}
+```
+
+The courtyard tool returned `"aspect_ratio": 2.0`, `"shaded_ground_fraction": "93.3%"`, `"self_shading_verified": true`, `"verdict": "PASS"`.
+
+A longer exchange in the same session also sent `notifications/initialized`. The server answered `{"code": -32601, "message": "Method not found"}` for that line, then still answered the following `tools/list` and `tools/call` lines. A line that began with `Content-Length:` produced `{"code": -32603, "message": "Expecting value: line 1 column 1 (char 0)"}`.
+
+### Skill index
+
+Each link opens that skill's `SKILL.md`. A checked command is at the bottom of each file, and the full run log is [docs/verified-commands.md](docs/verified-commands.md).
+
+| Skill | Page |
+|---|---|
+| `portfolio-monograph` | [skills/portfolio-monograph/SKILL.md](skills/portfolio-monograph/SKILL.md) |
+| `constructive-detail` | [skills/constructive-detail/SKILL.md](skills/constructive-detail/SKILL.md) |
+| `spatial-anatomy` | [skills/spatial-anatomy/SKILL.md](skills/spatial-anatomy/SKILL.md) |
+| `bioclimatic-flows` | [skills/bioclimatic-flows/SKILL.md](skills/bioclimatic-flows/SKILL.md) |
+| `interior-joinery` | [skills/interior-joinery/SKILL.md](skills/interior-joinery/SKILL.md) |
+| `grill-my-design` | [skills/grill-my-design/SKILL.md](skills/grill-my-design/SKILL.md) |
+| `spatial-choreography` | [skills/spatial-choreography/SKILL.md](skills/spatial-choreography/SKILL.md) |
+| `spatial-stitch` | [skills/spatial-stitch/SKILL.md](skills/spatial-stitch/SKILL.md) |
+| `design-md-extractor` | [skills/design-md-extractor/SKILL.md](skills/design-md-extractor/SKILL.md) |
+| `editorial-studio` | [skills/editorial-studio/SKILL.md](skills/editorial-studio/SKILL.md) |
+
+Agents working in this tree should read [AGENTS.md](AGENTS.md). People changing the repo should read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
 ## 🏛️ Philosophy: Spatial Design Products, Not Web/Software UI
 
 **Sara Bensalem Architectural Design Skills** is an open agentic studio and Model Context Protocol (MCP) server engineered specifically for **physical, architectural, and spatial design deliverables**.
@@ -469,3 +564,9 @@ python -m unittest tests/test_skills_and_mcp.py
 - **Research Hub**: Sounny Startup Studio / Empirical Portfolios Archive (`G:\My Drive\Portfolios`)
 - **Live Studio Application**: [https://sarabensalem-skills.web.app](https://sarabensalem-skills.web.app)
 - **License**: MIT License
+
+---
+
+## Checked command log
+
+The CLI blocks and MCP catalog above stay as written. Commands that were executed against this tree on 2026-12-15, and the output they printed, are recorded in [docs/verified-commands.md](docs/verified-commands.md). Where a live run could not be produced, that log says **NOT AVAILABLE**.

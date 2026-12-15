@@ -172,3 +172,23 @@ python scripts/spatial_journey_matrix.py --zones "Threshold,Descent,Sanctuary,Oc
 # Audit a courtyard geometry for desert self-shading:
 python scripts/courtyard_shading.py --height 12.0 --width 6.5 --latitude 21.5
 ```
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3).
+
+```bash
+python3 skills/spatial-choreography/scripts/spatial_journey_matrix.py \
+  --audit-courtyard --courtyard-height 12 --courtyard-width 6
+```
+
+Exit code 0. The report printed aspect ratio `2.0`, ground shaded `93.3%`, and `Verdict: PASS`.
+
+```bash
+python3 skills/spatial-choreography/scripts/spatial_journey_matrix.py \
+  --demo --output /tmp/sara-verify/journey.svg --json
+```
+
+Exit code 1. The JSON verdict is `REVISE`, with `log10 delta = 2.15 > 1.8` between Exterior Plaza (100000 lux) and Entry Portico (700 lux). The SVG is 8827 bytes. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).

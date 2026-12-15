@@ -48,3 +48,17 @@ github: https://github.com/sounny/sara-bensalem-skills
 # Generate an accessible 1:100 Plan Vector SVG:
 /spatial-anatomy generate --typology library --scale 1:100 --output plan_1_100.svg
 ```
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3).
+
+```bash
+python3 skills/spatial-anatomy/scripts/plan_compliance_engine.py \
+  --door 900 --vestibule 1500 --corridor 1400 \
+  --output /tmp/sara-verify/plan.svg
+```
+
+Exit code 0. The report printed `COMPLIANT -- FULL COMPLIANCE (PMR / ADA / TRAUMA-INFORMED)` with door 900.0 mm, vestibule 1500.0 mm, and corridor 1400.0 mm each marked `PASS`. The SVG is 6646 bytes. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).
