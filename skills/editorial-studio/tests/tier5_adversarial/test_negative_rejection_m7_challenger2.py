@@ -491,9 +491,9 @@ class TestCompilationNegativeRejection(unittest.TestCase):
 
     def test_05_lightweight_document_10kb_threshold_boundary(self):
         """
-        Adversarial Boundary Test:
-        Demonstrates that lightweight valid HTML documents with minimal content
-        produce genuine PDFs < 10KB, triggering the 10KB threshold check in build_pagedjs.py.
+        A one-section HTML page is still a real publication.
+        The fallback embeds font programs, so the PDF clears the 10KB floor
+        and those programs are stored in the file, not only named.
         """
         tiny_html = "<html><body><section><h1>Minimal</h1><p>Short note.</p></section></body></html>"
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -501,10 +501,19 @@ class TestCompilationNegativeRejection(unittest.TestCase):
             out = os.path.join(tmpdir, "tiny.pdf")
             with open(src, "w", encoding="utf-8") as f:
                 f.write(tiny_html)
-            # Must raise ValueError due to <10240 bytes threshold check in build_pagedjs.py
-            with self.assertRaises(ValueError) as ctx:
-                compile_document(src, out, engine="pagedjs")
-            self.assertIn("10kb minimum", str(ctx.exception).lower())
+            res = compile_document(src, out, engine="pagedjs")
+            self.assertTrue(res["success"])
+            self.assertGreaterEqual(os.path.getsize(out), 10240)
+            doc = fitz.open(out)
+            try:
+                fonts = doc[0].get_fonts(full=True)
+                self.assertGreater(len(fonts), 0)
+                for font in fonts:
+                    info = doc.extract_font(font[0])
+                    buf = info[-1] if info else None
+                    self.assertTrue(buf and len(buf) > 0, f"Font {font[3]} has no embedded program")
+            finally:
+                doc.close()
 
 
 if __name__ == "__main__":

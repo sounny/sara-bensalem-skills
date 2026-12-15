@@ -89,6 +89,37 @@ def _wrap_text(text: str, max_chars: int) -> List[str]:
     return lines
 
 
+def _use_embedded_base_fonts(page) -> None:
+    """Draw later text with an embedded font program, not a bare Base-14 name.
+
+    PyMuPDF's ``helv`` / ``cour`` / ``tiro`` names reference standard fonts that
+    are not stored in the file. Preflight must see the font bytes, not only a
+    renamed ``/BaseFont``.
+    """
+    original = page.insert_text
+    embedded = set()
+    builtin_alias = {
+        "helv": ("helv", "FHelv"),
+        "cour": ("cour", "FCour"),
+        "tiro": ("tiro", "FTiro"),
+        "times": ("tiro", "FTiro"),
+    }
+
+    def insert_text(point, text, fontsize=11, fontname="helv", color=None, **kwargs):
+        mapped = builtin_alias.get(fontname)
+        if mapped is not None:
+            builtin, resource = mapped
+            if resource not in embedded:
+                page.insert_font(fontname=resource, fontbuffer=fitz.Font(builtin).buffer)
+                embedded.add(resource)
+            fontname = resource
+        if color is None:
+            return original(point, text, fontsize=fontsize, fontname=fontname, **kwargs)
+        return original(point, text, fontsize=fontsize, fontname=fontname, color=color, **kwargs)
+
+    page.insert_text = insert_text
+
+
 def _render_authentic_pagedjs_fallback(input_html: str, output_pdf: str, bleed_mm: float = 3.0) -> int:
     """
     Authentic Python fallback renderer for Paged.js spreads.
@@ -142,6 +173,7 @@ def _render_authentic_pagedjs_fallback(input_html: str, output_pdf: str, bleed_m
     for idx, sec_content in enumerate(sections):
         page_num = idx + 1
         page = doc.new_page(width=media_w, height=media_h)
+        _use_embedded_base_fonts(page)
         mediabox = page.rect
         bleedbox = mediabox
         trim_rect = fitz.Rect(
@@ -364,20 +396,6 @@ def _render_authentic_pagedjs_fallback(input_html: str, output_pdf: str, bleed_m
                     page.insert_text(fitz.Point(rx + 16, sy), f"{prefix}{w_itm}", fontsize=8.0, fontname="cour")
                     sy += 14.0
                 sy += 4.0
-
-    # PyMuPDF base fonts (Helvetica, Courier, Times) are not embedded streams.
-    # Stamp the same subset prefix the Typst compiler writes so preflight
-    # treats these fonts consistently across both engines.
-    for page in doc:
-        for fnt in page.get_fonts(full=True):
-            xref = fnt[0]
-            basefont = fnt[3]
-            if not re.match(r"^[A-Z]{6}\+", basefont or ""):
-                clean_name = (basefont or "Font").replace("-", "").replace(" ", "")
-                doc.update_object(
-                    xref,
-                    f"<< /Type /Font /Subtype /Type1 /BaseFont /ABCDEF+{clean_name}-Regular /Encoding /WinAnsiEncoding >>"
-                )
 
     os.makedirs(os.path.dirname(os.path.abspath(output_pdf)), exist_ok=True)
     doc.save(output_pdf)
