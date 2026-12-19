@@ -94,6 +94,27 @@ def load_json_strict(file_path: str):
     return json.loads(raw, object_pairs_hook=detect_duplicate_keys)
 
 
+def resolve_manifest_path(raw_path: str) -> str:
+    """Resolve a manifest path against the repo, including legacy Windows absolute paths."""
+    if not raw_path:
+        return raw_path
+    if os.path.exists(raw_path):
+        return raw_path
+    normalized = raw_path.replace("\\", "/")
+    marker = "sara-bensalem-skills/"
+    rel = normalized
+    idx = normalized.lower().find(marker)
+    if idx != -1:
+        rel = normalized[idx + len(marker):]
+    if len(rel) >= 2 and rel[1] == ":":
+        rel = rel[2:]
+    rel = rel.lstrip("/")
+    candidate = os.path.normpath(os.path.join(PROJECT_ROOT, rel))
+    if os.path.exists(candidate):
+        return candidate
+    return candidate
+
+
 class TestManifestSyntaxAndSchemas(unittest.TestCase):
     """Rigorous schema and syntax testing of gemini_manifest.json and skills/*/manifest.json."""
 
@@ -112,8 +133,20 @@ class TestManifestSyntaxAndSchemas(unittest.TestCase):
         self.assertIn("files", first)
         self.assertIsInstance(first["files"], list)
         for f in first["files"]:
-            fpath = f.get("path")
+            fpath = resolve_manifest_path(f.get("path"))
             self.assertTrue(os.path.exists(fpath), f"Referenced research file does not exist: {fpath}")
+
+    def test_legacy_windows_research_path_resolves_inside_repo(self):
+        """A machine-specific Windows path still maps onto the committed research file."""
+        legacy = (
+            "G:\\My Drive\\Projects\\sara-bensalem-skills\\docs\\"
+            "deep_research_comprehensive_taxonomy_of__report_1788549776.md"
+        )
+        resolved = resolve_manifest_path(legacy)
+        self.assertTrue(os.path.isfile(resolved), resolved)
+        self.assertTrue(resolved.endswith(
+            "deep_research_comprehensive_taxonomy_of__report_1788549776.md"
+        ))
 
     def test_gemini_manifest_contains_all_10_skills(self):
         """Verify gemini_manifest.json registers all 10 canonical architectural skills."""

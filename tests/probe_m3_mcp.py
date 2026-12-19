@@ -24,6 +24,25 @@ sys.path.insert(0, MCP_DIR)
 
 import server
 
+def _pdf_fixture():
+    """Use the committed QC PDF when present. Otherwise build a one-page file.
+
+    ``test_qc.pdf`` is covered by the repository ``*.pdf`` gitignore, so a fresh
+    clone does not contain it. The generated file is only a probe input.
+    """
+    preferred = os.path.join(BASE_DIR, "skills", "editorial-studio", "test_qc.pdf")
+    if os.path.isfile(preferred):
+        return preferred, False
+    import fitz
+    fd, path = tempfile.mkstemp(suffix=".pdf")
+    os.close(fd)
+    doc = fitz.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), "Probe fixture page")
+    doc.save(path)
+    doc.close()
+    return path, True
+
 def run_probe():
     print("=" * 80)
     print("PROBING MILESTONE 3 MCP TOOL ENDPOINTS")
@@ -43,10 +62,9 @@ def run_probe():
         if os.path.exists(_warm_f):
             os.remove(_warm_f)
 
-    test_pdf_warm = os.path.join(BASE_DIR, "skills", "editorial-studio", "test_qc.pdf")
-    if os.path.exists(test_pdf_warm):
-        _ = server.handle_call_tool("extract_design_system_pdf", {"pdf_path": test_pdf_warm, "max_pages": 1})
-        _ = server.handle_call_tool("audit_publication_preflight", {"pdf_path": test_pdf_warm})
+    test_pdf, test_pdf_is_temp = _pdf_fixture()
+    _ = server.handle_call_tool("extract_design_system_pdf", {"pdf_path": test_pdf, "max_pages": 1})
+    _ = server.handle_call_tool("audit_publication_preflight", {"pdf_path": test_pdf})
     _ = server.handle_call_tool("compile_publication_monograph", {"input_path": "warmup_dummy.typ"})
 
     print("[*] Engine priming complete. Commencing response time benchmark (< 2.0s requirement)...")
@@ -126,27 +144,27 @@ def run_probe():
             os.remove(out_spread)
 
     # 6. extract_design_system_pdf
-    test_pdf = os.path.join(
-        BASE_DIR, "skills", "editorial-studio", "test_qc.pdf"
-    )
-    if os.path.exists(test_pdf):
-        t0 = time.perf_counter()
-        ds_res = server.handle_call_tool("extract_design_system_pdf", {
-            "pdf_path": test_pdf,
-            "max_pages": 3
-        })
-        t_ds = time.perf_counter() - t0
-        assert ds_res.get("status") == "success"
-        assert "design_system" in ds_res
-        assert t_ds < 2.0, f"Execution time {t_ds:.3f}s exceeded 2.0s limit"
-        print(f"[PASS] (6/8) extract_design_system_pdf ({t_ds:.3f}s): title='{ds_res.get('title')}'")
-    else:
-        print("[SKIP] (6/8) extract_design_system_pdf (test PDF not found)")
+    t0 = time.perf_counter()
+    ds_res = server.handle_call_tool("extract_design_system_pdf", {
+        "pdf_path": test_pdf,
+        "max_pages": 3
+    })
+    t_ds = time.perf_counter() - t0
+    assert ds_res.get("status") == "success"
+    assert "design_system" in ds_res
+    assert t_ds < 2.0, f"Execution time {t_ds:.3f}s exceeded 2.0s limit"
+    print(f"[PASS] (6/8) extract_design_system_pdf ({t_ds:.3f}s): title='{ds_res.get('title')}'")
 
     # 7. compile_publication_monograph
     test_typ = os.path.join(
         BASE_DIR, "skills", "editorial-studio", "templates", "sample_monograph.typ"
     )
+    if not os.path.exists(test_typ):
+        # templates/sample_monograph.typ is not in the tree. The committed
+        # production source is the offline stand-in for the success path.
+        test_typ = os.path.join(
+            BASE_DIR, "skills", "editorial-studio", "examples", "monograph", "source.typ"
+        )
     if os.path.exists(test_typ):
         with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
             out_pdf = tf.name
@@ -158,9 +176,11 @@ def run_probe():
                 "engine": "auto"
             })
             t_comp = time.perf_counter() - t0
-            assert comp_res.get("status") == "success"
+            # compile_document reports success=True. The error wrapper uses status="error".
+            assert comp_res.get("success") is True or comp_res.get("status") == "success", comp_res
+            assert os.path.isfile(out_pdf)
             assert t_comp < 2.0, f"Execution time {t_comp:.3f}s exceeded 2.0s limit"
-            print(f"[PASS] (7/8) compile_publication_monograph ({t_comp:.3f}s): status={comp_res.get('status')}")
+            print(f"[PASS] (7/8) compile_publication_monograph ({t_comp:.3f}s): success={comp_res.get('success')} status={comp_res.get('status')}")
         finally:
             if os.path.exists(out_pdf):
                 os.remove(out_pdf)
@@ -175,17 +195,16 @@ def run_probe():
         print(f"[PASS] (7/8) compile_publication_monograph error handling ({t_comp:.3f}s): {comp_res.get('error')[:40]}...")
 
     # 8. audit_publication_preflight
-    if os.path.exists(test_pdf):
-        t0 = time.perf_counter()
-        preflight_res = server.handle_call_tool("audit_publication_preflight", {
-            "pdf_path": test_pdf
-        })
-        t_pref = time.perf_counter() - t0
-        assert "checks" in preflight_res or "status" in preflight_res
-        assert t_pref < 2.0, f"Execution time {t_pref:.3f}s exceeded 2.0s limit"
-        print(f"[PASS] (8/8) audit_publication_preflight ({t_pref:.3f}s): status={preflight_res.get('status')}")
-    else:
-        print("[SKIP] (8/8) audit_publication_preflight (test PDF not found)")
+    t0 = time.perf_counter()
+    preflight_res = server.handle_call_tool("audit_publication_preflight", {
+        "pdf_path": test_pdf
+    })
+    t_pref = time.perf_counter() - t0
+    assert "checks" in preflight_res or "status" in preflight_res
+    assert t_pref < 2.0, f"Execution time {t_pref:.3f}s exceeded 2.0s limit"
+    print(f"[PASS] (8/8) audit_publication_preflight ({t_pref:.3f}s): status={preflight_res.get('status')}")
+    if test_pdf_is_temp and os.path.exists(test_pdf):
+        os.remove(test_pdf)
 
     print("=" * 80)
     print("ALL TESTED MCP ENDPOINTS RESPONDED IN < 2.0s AND RETURNED STRUCTURED JSON")
