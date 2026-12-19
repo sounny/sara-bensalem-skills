@@ -126,12 +126,13 @@ def xml_escape(val):
         return ""
     return str(val).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
-def generate_bioclimatic_svg(output_path="bioclimatic_flow_plate.svg", climate_key="temperate_strasbourg", custom_lat=None):
+def generate_bioclimatic_svg(output_path="bioclimatic_flow_plate.svg", climate_key="temperate_strasbourg", custom_lat=None, window_height_m=2.4):
     preset = CLIMATE_PRESETS.get(climate_key, CLIMATE_PRESETS["temperate_strasbourg"])
     lat = custom_lat if custom_lat is not None else preset["latitude"]
-    
+    window_height_m = 2.4 if window_height_m is None else float(window_height_m)
+
     summer_alt, winter_alt, eq_alt = calculate_solar_altitude(lat)
-    overhang = calculate_overhang_depth(2.4, summer_alt)
+    overhang = calculate_overhang_depth(window_height_m, summer_alt)
     stack_v, stack_q = calculate_stack_ventilation(preset["chimney_height"], preset["delta_t"])
     lag_hours = calculate_diurnal_thermal_lag(preset["wall_thickness_m"], preset["thermal_diffusivity"])
 
@@ -205,7 +206,7 @@ def generate_bioclimatic_svg(output_path="bioclimatic_flow_plate.svg", climate_k
     <text x="16" y="70" class="mono-bold">Summer Solstice Noon: {summer_alt}° Alt (Shaded)</text>
     <text x="16" y="92" class="mono-bold">Winter Solstice Noon: {winter_alt}° Alt (Penetrating)</text>
     <text x="16" y="114" class="mono-label">Equinox Noon Altitude: {eq_alt}° Alt</text>
-    <text x="16" y="136" class="mono-bold">Optimal Brise-Soleil Overhang: {overhang} m</text>
+    <text x="16" y="136" class="mono-bold">Optimal Brise-Soleil Overhang: {overhang} m (window {window_height_m:g} m)</text>
     <text x="16" y="158" class="mono-label">Stack Flue Height: {preset['chimney_height']:.1f} m (ΔT: {preset['delta_t']} K)</text>
     <text x="16" y="180" class="mono-bold">Stack Velocity: {stack_v} m/s (Q: {stack_q} m³/s)</text>
     <text x="16" y="202" class="mono-bold">Thermal Mass Diurnal Lag: {lag_hours} Hours</text>

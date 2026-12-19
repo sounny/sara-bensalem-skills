@@ -9,6 +9,10 @@
     {
       "name": "audit_courtyard_shading",
       "description": "Calculates subtractive courtyard aspect ratios (H/W) and verifies self-shading microclimates."
+    },
+    {
+      "name": "generate_spatial_journey",
+      "description": "Alias of model_spatial_journey. Same phenomenological journey engine."
     }
   ]
 }

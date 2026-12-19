@@ -10,7 +10,11 @@
     "edit_spreads",
     "generate_variants",
     "get_spread",
-    "audit_spread"
+    "audit_spread",
+    "generate_spatial_stitch_spread",
+    "generate_monograph_spread",
+    "audit_spatial_spread",
+    "audit_monograph_spread"
   ],
   "author": "Sara Bensalem Studio",
   "entrypoint": "engine/server.py"

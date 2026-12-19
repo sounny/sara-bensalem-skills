@@ -11,6 +11,14 @@
     {
       "name": "preflight_audit",
       "description": "Automated prepress compliance auditor verifying PDF/X-4 conformance, FOGRA51/52 CMYK, Total Area Coverage (TAC <= 320%), 3mm bleeds, font subsetting, and AABB collision linting."
+    },
+    {
+      "name": "compile_publication_monograph",
+      "description": "Alias of compile. Same dual-engine Typst / Paged.js compilation."
+    },
+    {
+      "name": "audit_publication_preflight",
+      "description": "Alias of preflight_audit. Same publication preflight auditor."
     }
   ],
   "commands": [

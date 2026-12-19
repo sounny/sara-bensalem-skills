@@ -67,12 +67,29 @@ def validate_plan_compliance(door_clear_mm=None, vestibule_dia_mm=None, corridor
         ]
     }
 
+def _egress_path_label(travel_distance_m):
+    """Label used on the plate. None keeps the historical 22 m annotation."""
+    if travel_distance_m is None:
+        return "22M TO EXIT"
+    number = float(travel_distance_m)
+    rounded = round(number, 2)
+    if abs(rounded - round(rounded)) < 1e-9:
+        text = str(int(round(rounded)))
+    else:
+        text = f"{rounded:.2f}".rstrip("0").rstrip(".")
+    return f"{text}M TO EXIT"
+
+
 def generate_plan_svg(output_path="plan_1_100_accessible.svg",
-                      door_clear=900, vestibule_dia=1500, corridor_w=1600):
+                      door_clear=900, vestibule_dia=1500, corridor_w=1600,
+                      hesitation_w=None, travel_distance_m=None):
     width = 1200
     height = 900
 
-    report = validate_plan_compliance(door_clear, vestibule_dia, corridor_w)
+    report = validate_plan_compliance(
+        door_clear, vestibule_dia, corridor_w, hesitation_w, travel_distance_m
+    )
+    egress_label = _egress_path_label(travel_distance_m)
 
     verdict_text = report["verdict"]
     badge_w = max(260, len(verdict_text) * 7.5 + 28)
@@ -157,7 +174,7 @@ def generate_plan_svg(output_path="plan_1_100_accessible.svg",
 
   <!-- Emergency Egress Vector -->
   <path d="M 600 480 L 600 680 L 440 680" class="egress-vector" />
-  <text x="610" y="580" font-family="'JetBrains Mono', monospace" font-size="10px" font-weight="700" fill="#8B263E">EGRESS TRAVEL PATH (22M TO EXIT)</text>
+  <text x="610" y="580" font-family="'JetBrains Mono', monospace" font-size="10px" font-weight="700" fill="#8B263E">EGRESS TRAVEL PATH ({egress_label})</text>
 
   <!-- Room 4: Collective Assembly & Workshop Commons -->
   <rect x="780" y="130" width="340" height="680" fill="#FFFFFF" stroke="#111110" stroke-width="2" />
@@ -217,7 +234,10 @@ def main():
         hesitation_width_mm=args.hesitation,
         travel_distance_m=args.travel
     )
-    out = generate_plan_svg(args.output, args.door, args.vestibule, args.corridor)
+    out = generate_plan_svg(
+        args.output, args.door, args.vestibule, args.corridor,
+        hesitation_w=args.hesitation, travel_distance_m=args.travel
+    )
 
     is_compliant = (report.get("compliance_status") == "COMPLIANT") and report.get("all_passed", False)
 
