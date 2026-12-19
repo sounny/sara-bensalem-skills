@@ -63,3 +63,19 @@ $$\\text{Overall Heat Transfer Coefficient } U = \\frac{1}{R_{tot}} \\quad [\\te
 # Calculate U-value and Dew Point Risk:
 /constructive-detail audit --thicknesses 180,140,20,160 --conductivities 2.1,0.076,0.031,0.13
 ```
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3).
+
+```bash
+python3 skills/constructive-detail/scripts/wall_section_builder.py \
+  --assembly granite_hemp \
+  --name "Section A-A: Exterior Monocoque" \
+  --output /tmp/sara-verify/wall_section.svg \
+  --json
+```
+
+Exit code 0. The JSON starts with `"u_val": 0.241`, `"total_thick_mm": 555`, `"has_condensation": true`, `"din_4108_pass": true`. The SVG is 12095 bytes. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).

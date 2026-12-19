@@ -135,3 +135,26 @@ C:\Users\sounn\.gemini\config\skills\design-md-extractor\
     ├── extract_from_pdf.py           # PyMuPDF + Pillow PDF inspector
     └── stitch_bridge.py              # Stitch MCP base64 payload generator
 ```
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3) after Pillow 13.0.0 and PyMuPDF 2.2 were installed.
+
+```bash
+python3 skills/design-md-extractor/scripts/extract_from_image.py \
+  web/og-image.jpg --output-dir /tmp/sara-verify/image-tokens --json
+```
+
+Exit code 0. The JSON includes `"source_image": "og-image.jpg"`, `"contrast_ratio": 17.68`, `"wcag_aaa_compliant": true`, and tokens `background` `#F8F9F4`, `primary` `#131211`.
+
+```bash
+python3 skills/design-md-extractor/scripts/extract_from_pdf.py \
+  /tmp/sara-verify/verification-sheet.pdf \
+  --output-dir /tmp/sara-verify/extracted --max-pages 1
+```
+
+Exit code 0 against a one-page PDF created in `/tmp` for the check (not a monograph in this repository). Stdout reports `DESIGN.md` and `design-system.json` written. The PDF path is positional.
+
+A live web crawl is **NOT AVAILABLE**: `import playwright` raised `ModuleNotFoundError`. `extract_from_web.py --help` did run (exit 0) and shows a positional `url`. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).

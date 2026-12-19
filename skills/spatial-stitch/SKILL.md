@@ -63,3 +63,24 @@ When generating multi-spread architectural case studies, sequence spreads throug
 - **Act 3: Spatial Anatomy** (Spread 3: Full 1:100 floor plan + Programmatic circulation hierarchy).
 - **Act 4: Tectonic Proof (1:20 Wall Section)** (Spread 4: The Hero technical plate. Multi-layered envelope callouts, thermal breaks, rainscreen assembly).
 - **Act 5: Lived Climax & Tactile Scenography** (Spread 5: 1:5 joinery detail + tactile material triptych + atmospheric lived photograph).
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3) after `pydantic` 2.14.4 was installed.
+
+```bash
+python3 skills/spatial-stitch/scripts/spatial_stitch.py generate \
+  --prompt "Civic library technical case study" \
+  --archetype THE_CONSTRUCTIVE_PROOF \
+  --format LANDSCAPE_16_9 \
+  --title "Civic Library" \
+  --output /tmp/sara-verify/stitch.svg
+```
+
+Exit code 0. Stdout includes `Spread generated successfully` and `Sara Bensalem 100-Point Audit Score: 100/100` with five category lines at their printed maxima (20/20, 25/25, 20/20, 15/15, 20/20). The SVG is 6615 bytes.
+
+`spatial_stitch.py archetypes` (exit 0) printed these names: `THE_PASSPORT`, `THE_CONSTRUCTIVE_PROOF`, `THE_SPATIAL_ANATOMY`, `THE_CARTOGRAPHIC_CONTEXT`, `THE_ENVIRONMENTAL_ENGINE`, `THE_TECTONIC_TRIPTYCH`, `THE_PROCESS_MATRIX`, `THE_SCENOGRAPHIC_SPREAD`, `THE_URBAN_TERRITORY`, `THE_TYPOGRAPHIC_INDEX`.
+
+`python3 skills/spatial-stitch/engine/server.py` exited 1 (`NameError: name 'Dict' is not defined` in `engine/project_manager.py`). A live call to that process is **NOT AVAILABLE**. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).

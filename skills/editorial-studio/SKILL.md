@@ -424,3 +424,30 @@ The insights and auditing capabilities of `editorial-studio` translate directly 
 3. **The "Tectonic Rescue" 1:20 Construction Detailing Service** ($1,500 – $4,000): Drafting publication-grade 1:20 wall sections, 1:5 millwork reveals, and Glaser calculations for conceptual 3D projects.
 4. **Interactive Web Monograph & Spatial-Stitch Prototyping** ($2,500 – $7,500): Responsive dark titanium glassmorphic web portfolio with SVG layer toggles and 60fps scrolling.
 5. **Socratic Interview & Defense Simulator** ($350 – $750): 3 simulated technical grilling rounds preparing candidates for Senior Associate/Project Architect interviews.
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3) after PyMuPDF 2.2 was installed. `typst` and `pagedjs-cli` were not on `PATH`, so the shell commands `typst compile` and `pagedjs-cli` were not run. Their results are **NOT AVAILABLE**.
+
+```bash
+python3 skills/editorial-studio/engine/compile.py \
+  --input skills/editorial-studio/examples/monograph/source.typ \
+  --engine typst \
+  --output /tmp/sara-verify/monograph.pdf
+```
+
+Exit code 0. Stdout: `Engine: typst`, `Pages: 10`, `Duration: 0.3085s`, `Status: SUCCESS`. The PDF is 121155 bytes.
+
+```bash
+python3 skills/editorial-studio/preflight/audit_publication.py \
+  /tmp/sara-verify/monograph.pdf --icc FOGRA51 \
+  --json /tmp/sara-verify/preflight.json
+```
+
+Exit code 0. The report printed `Overall Status: PASS | Score: 100/100 (APPROVED_FOR_PRESS)` with 7 passed, 0 failed, 0 warnings, including `Peak TAC: 0.0%` and `OutputIntent: FOGRA51`.
+
+`compile.py --engine pagedjs` on `examples/monograph/source.html` exited 0 (`Pages: 10`, PDF 66576 bytes). Preflight of that PDF exited 1: `font_embedding FAIL` (`0.0% embedded, 22 non-embedded`) and `Overall Status: FAIL | Score: 80/100 (REJECTED)`.
+
+`compile.py --manifest skills/editorial-studio/examples/monograph/manifest.json` exited 1: `Input file not found`. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).

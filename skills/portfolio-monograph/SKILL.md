@@ -215,3 +215,21 @@ Sara Bensalem Skills speaks fluent, authentic architectural theory. Rather than 
   - Stepped ziggurat massing setbacks creating dramatic vertical towers.
   - Stylized geometric iconography: chevrons, sunburst spandrels, and streamlined reeding.
   - Luxurious material triptychs: polished Belgian black marble, satin-brushed brass, and macassar ebony casework with 1:5 shadow inlays.
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3).
+
+```bash
+python3 skills/portfolio-monograph/scripts/monograph_compiler.py \
+  --title "Al-Qarawiyyin Archive" --location "Fes, Morocco" \
+  --typology "Cultural Infrastructure" --look swiss_editorial \
+  --aspect 16:9 --columns 12 \
+  --output /tmp/sara-verify/spread.svg
+```
+
+Exit code 0. Stdout: `Monograph spread compiled successfully to: /tmp/sara-verify/spread.svg`. The SVG is 12534 bytes.
+
+The same check also ran `orchestrate_case_study.py` (exit 0, stdout `Composite Jury Score: 79.0/100 (CONDITIONAL PASS / ADDRESS WEAK SPOTS)`), `audit_portfolio.py --json` against a one-page PDF created in `/tmp` (exit 1, `"total_score": 47`), and `portfolio_forensic_linter.py` on that same sheet (exit 0, `"verdict": "CLEAN"`). Full excerpts: [docs/verified-commands.md](../../docs/verified-commands.md).

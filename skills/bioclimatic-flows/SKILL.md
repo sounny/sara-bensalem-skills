@@ -60,3 +60,17 @@ Stratifying bioswales and retention gardens into distinct hygrothermal and moist
 # Generate Bioclimatic Vector Spread SVG:
 /bioclimatic-flows generate --output bioclimatic_flow_plate.svg
 ```
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3).
+
+```bash
+python3 skills/bioclimatic-flows/scripts/bioclimatic_calculator.py \
+  --zone hot_arid_aswan --lat 24.09 \
+  --output /tmp/sara-verify/bioclimatic.svg
+```
+
+Exit code 0. Stdout: `Bioclimatic flow plate successfully generated: /tmp/sara-verify/bioclimatic.svg`. The SVG is 5838 bytes. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).

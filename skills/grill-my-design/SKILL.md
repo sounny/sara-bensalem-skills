@@ -172,3 +172,24 @@ python -m engine.cli --text "Museum with stone cantilever slab" --interactive
 # Full programmatic JSON report export
 python -m engine.cli --text "Waterfront boardwalk over lake" --json
 ```
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3) after Pydantic 2.14.4 was installed. `skills/grill-my-design/engine/models.py` imports `pydantic`. With user site-packages hidden, the same CLI exited 1:
+
+```text
+File "/workspace/skills/grill-my-design/engine/models.py", line 7, in <module>
+    from pydantic import BaseModel, Field
+ModuleNotFoundError: No module named 'pydantic'
+```
+
+```bash
+python3 skills/grill-my-design/engine/cli.py \
+  --text "Cantilevered glass library over a river with zero interior columns" \
+  --persona technical --typology cultural_museum \
+  --svg /tmp/sara-verify/crit.svg --title "River Library"
+```
+
+Exit code 1. The report printed `VERDICT: RENDER TRAP ALERT / SUSPECT CONSTRUCTIBILITY`, `SCORE: 55 / 100 (Pre-defense: 55)`, `TYPOLOGY: CULTURAL_MUSEUM`, and wrote the SVG. The process printed `18561 bytes`; `wc -c` reported 18584. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).

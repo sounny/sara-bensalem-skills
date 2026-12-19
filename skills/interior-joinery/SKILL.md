@@ -28,3 +28,17 @@ github: https://github.com/sounny/sara-bensalem-skills
 # Generate 1:5 Cabinetry & Shadow Reveal Drawing:
 /interior-joinery generate --scale 1:5 --joint shadow-reveal --output joinery_1_5.svg
 ```
+
+---
+
+## Verified local command
+
+Run from the repository root. Checked 2026-12-15 with `python3` (Python 3.12.3).
+
+```bash
+python3 skills/interior-joinery/scripts/joinery_detailer.py \
+  --detail cabinetry_reveal --gap 3.0 --carcase 19.0 --door 22.0 \
+  --output /tmp/sara-verify/joinery.svg --json
+```
+
+Exit code 0. The JSON includes `"shadow_reveal_mm": 3.0`, `"status": "COMPLIANT"`, and `"title": "Bespoke Millwork & 5mm Shadow Reveal (Joint Creux)"`. The SVG is 8420 bytes. Full excerpt: [docs/verified-commands.md](../../docs/verified-commands.md).
