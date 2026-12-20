@@ -89,6 +89,37 @@ def _wrap_text(text: str, max_chars: int) -> List[str]:
     return lines
 
 
+def _use_embedded_base_fonts(page) -> None:
+    """Draw later text with an embedded font program, not a bare Base-14 name.
+
+    PyMuPDF's ``helv`` / ``cour`` / ``tiro`` names reference standard fonts that
+    are not stored in the file. Preflight must see the font bytes, not only a
+    renamed ``/BaseFont``.
+    """
+    original = page.insert_text
+    embedded = set()
+    builtin_alias = {
+        "helv": ("helv", "FHelv"),
+        "cour": ("cour", "FCour"),
+        "tiro": ("tiro", "FTiro"),
+        "times": ("tiro", "FTiro"),
+    }
+
+    def insert_text(point, text, fontsize=11, fontname="helv", color=None, **kwargs):
+        mapped = builtin_alias.get(fontname)
+        if mapped is not None:
+            builtin, resource = mapped
+            if resource not in embedded:
+                page.insert_font(fontname=resource, fontbuffer=fitz.Font(builtin).buffer)
+                embedded.add(resource)
+            fontname = resource
+        if color is None:
+            return original(point, text, fontsize=fontsize, fontname=fontname, **kwargs)
+        return original(point, text, fontsize=fontsize, fontname=fontname, color=color, **kwargs)
+
+    page.insert_text = insert_text
+
+
 def _render_authentic_pagedjs_fallback(input_html: str, output_pdf: str, bleed_mm: float = 3.0) -> int:
     """
     Authentic Python fallback renderer for Paged.js spreads.
@@ -142,6 +173,7 @@ def _render_authentic_pagedjs_fallback(input_html: str, output_pdf: str, bleed_m
     for idx, sec_content in enumerate(sections):
         page_num = idx + 1
         page = doc.new_page(width=media_w, height=media_h)
+        _use_embedded_base_fonts(page)
         mediabox = page.rect
         bleedbox = mediabox
         trim_rect = fitz.Rect(

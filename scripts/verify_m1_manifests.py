@@ -80,6 +80,24 @@ def load_json_strict(file_path: str):
     return json.loads(raw, object_pairs_hook=detect_duplicate_keys)
 
 
+def resolve_manifest_path(raw_path: str) -> str:
+    """Resolve a manifest path against the repo, including legacy Windows absolute paths."""
+    if not raw_path:
+        return raw_path
+    if os.path.exists(raw_path):
+        return raw_path
+    normalized = raw_path.replace("\\", "/")
+    marker = "sara-bensalem-skills/"
+    rel = normalized
+    idx = normalized.lower().find(marker)
+    if idx != -1:
+        rel = normalized[idx + len(marker):]
+    if len(rel) >= 2 and rel[1] == ":":
+        rel = rel[2:]
+    rel = rel.lstrip("/")
+    return os.path.normpath(os.path.join(PROJECT_ROOT, rel))
+
+
 def verify_gemini_manifest() -> List[str]:
     errors = []
     print(f"[*] Checking gemini_manifest.json at: {GEMINI_MANIFEST_PATH}")
@@ -103,8 +121,9 @@ def verify_gemini_manifest() -> List[str]:
         if r0.get("artifact_type") != "deep_research":
             errors.append(f"Entry 0 artifact_type is '{r0.get('artifact_type')}', expected 'deep_research'")
         for f in r0.get("files", []):
-            if not os.path.exists(f.get("path", "")):
-                errors.append(f"Research file not found on disk: {f.get('path')}")
+            resolved = resolve_manifest_path(f.get("path", ""))
+            if not os.path.exists(resolved):
+                errors.append(f"Research file not found on disk: {f.get('path')} (resolved: {resolved})")
 
     # Index 1..10: skills
     skill_entries = [d for d in data if d.get("artifact_type") == "architectural_skill"]

@@ -766,10 +766,24 @@ class TestMCPServerHandlers(unittest.TestCase):
     def test_handle_audit_publication_preflight(self):
         """Test preflight publication audit tool via MCP."""
         test_pdf = os.path.join(self.server.SKILLS_DIR, "editorial-studio", "test_qc.pdf")
-        if os.path.exists(test_pdf):
+        cleanup = None
+        if not os.path.exists(test_pdf):
+            import fitz
+            fd, test_pdf = tempfile.mkstemp(suffix=".pdf")
+            os.close(fd)
+            cleanup = test_pdf
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((72, 72), "Preflight probe page")
+            doc.save(test_pdf)
+            doc.close()
+        try:
             res = self.server.handle_call_tool("audit_publication_preflight", {"file_path": test_pdf})
             self.assertIn("status", res)
             self.assertIn("checks", res)
+        finally:
+            if cleanup and os.path.exists(cleanup):
+                os.remove(cleanup)
 
     def test_handle_list_portfolio_looks(self):
         """Test retrieving all looks and a specific look."""
@@ -947,8 +961,24 @@ class TestMCPServerHandlers(unittest.TestCase):
 
     def test_handle_extract_design_system_pdf(self):
         """Test extract_design_system_pdf tool endpoint."""
+        missing = self.server.handle_call_tool("extract_design_system_pdf", {
+            "pdf_path": "nonexistent_file.pdf"
+        })
+        self.assertIn("error", missing)
+
         test_pdf = os.path.join(self.server.SKILLS_DIR, "editorial-studio", "test_qc.pdf")
-        if os.path.exists(test_pdf):
+        cleanup = None
+        if not os.path.exists(test_pdf):
+            import fitz
+            fd, test_pdf = tempfile.mkstemp(suffix=".pdf")
+            os.close(fd)
+            cleanup = test_pdf
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((72, 72), "Design extract probe page")
+            doc.save(test_pdf)
+            doc.close()
+        try:
             res = self.server.handle_call_tool("extract_design_system_pdf", {
                 "pdf_path": test_pdf,
                 "max_pages": 3
@@ -956,11 +986,9 @@ class TestMCPServerHandlers(unittest.TestCase):
             self.assertEqual(res["status"], "success")
             self.assertIn("design_system", res)
             self.assertIn("title", res)
-        else:
-            res = self.server.handle_call_tool("extract_design_system_pdf", {
-                "pdf_path": "nonexistent_file.pdf"
-            })
-            self.assertIn("error", res)
+        finally:
+            if cleanup and os.path.exists(cleanup):
+                os.remove(cleanup)
 
     def test_handle_compile_publication_monograph(self):
         """Test compile_publication_monograph tool endpoint error and success handling."""
@@ -969,6 +997,26 @@ class TestMCPServerHandlers(unittest.TestCase):
         })
         self.assertEqual(res_err.get("status"), "error")
         self.assertIn("error", res_err)
+
+        source_typ = os.path.join(
+            self.server.SKILLS_DIR, "editorial-studio", "examples", "monograph", "source.typ"
+        )
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
+            out_pdf = tf.name
+        try:
+            res_ok = self.server.handle_call_tool("compile_publication_monograph", {
+                "input_path": source_typ,
+                "output_path": out_pdf,
+                "engine": "typst",
+            })
+            self.assertTrue(
+                res_ok.get("success") is True or res_ok.get("status") == "success",
+                res_ok,
+            )
+            self.assertTrue(os.path.isfile(out_pdf))
+        finally:
+            if os.path.exists(out_pdf):
+                os.remove(out_pdf)
 
 
 if __name__ == "__main__":

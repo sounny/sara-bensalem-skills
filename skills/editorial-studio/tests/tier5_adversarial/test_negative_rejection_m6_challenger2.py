@@ -35,6 +35,27 @@ from engine.compile import compile_document
 from preflight.audit_publication import audit_pdf, MM_TO_PT
 
 
+def ensure_example_monograph_pdf(pdf_name: str, source_name: str, engine: str) -> str:
+    """Return an example monograph PDF, compiling it when the file is not in the tree.
+
+    Example PDFs match the gitignore rule for ``*.pdf``, so a fresh clone does not
+    contain ``monograph_typst.pdf`` or ``monograph_pagedjs.pdf``. The committed
+    ``source.typ`` and ``source.html`` are the inputs those tests audit.
+    """
+    monograph_dir = os.path.join(PROJECT_ROOT, "examples", "monograph")
+    pdf_path = os.path.join(monograph_dir, pdf_name)
+    if os.path.isfile(pdf_path) and os.path.getsize(pdf_path) > 0:
+        return pdf_path
+    source_path = os.path.join(monograph_dir, source_name)
+    compile_document(
+        input_path=source_path,
+        output_path=pdf_path,
+        engine=engine,
+        bleed="3mm",
+    )
+    return pdf_path
+
+
 class TestMonographRecompilationStress(unittest.TestCase):
     """
     Stress-tests compilation of monograph source templates (Typst & Paged.js)
@@ -164,8 +185,8 @@ class TestPreflightCleanMonographs(unittest.TestCase):
     """
 
     def setUp(self):
-        self.typst_pdf = os.path.join(PROJECT_ROOT, "examples", "monograph", "monograph_typst.pdf")
-        self.pagedjs_pdf = os.path.join(PROJECT_ROOT, "examples", "monograph", "monograph_pagedjs.pdf")
+        self.typst_pdf = ensure_example_monograph_pdf("monograph_typst.pdf", "source.typ", "typst")
+        self.pagedjs_pdf = ensure_example_monograph_pdf("monograph_pagedjs.pdf", "source.html", "pagedjs")
         self.assertTrue(os.path.isfile(self.typst_pdf), f"Missing: {self.typst_pdf}")
         self.assertTrue(os.path.isfile(self.pagedjs_pdf), f"Missing: {self.pagedjs_pdf}")
 
@@ -208,8 +229,8 @@ class TestDefectSensitivityAndRejection(unittest.TestCase):
     """
 
     def setUp(self):
-        self.typst_pdf = os.path.join(PROJECT_ROOT, "examples", "monograph", "monograph_typst.pdf")
-        self.pagedjs_pdf = os.path.join(PROJECT_ROOT, "examples", "monograph", "monograph_pagedjs.pdf")
+        self.typst_pdf = ensure_example_monograph_pdf("monograph_typst.pdf", "source.typ", "typst")
+        self.pagedjs_pdf = ensure_example_monograph_pdf("monograph_pagedjs.pdf", "source.html", "pagedjs")
 
     def test_01_margin_safety_breach_detection_typst(self):
         """Injected text at 1.0mm breaches 5mm safe margin, triggers FAIL, deductions, exit code 1."""
@@ -383,6 +404,21 @@ class TestAssetIntegrity(unittest.TestCase):
         self.assets_dir = os.path.join(PROJECT_ROOT, "examples", "monograph", "assets")
         self.assertTrue(os.path.isdir(self.assets_dir), f"Missing assets directory: {self.assets_dir}")
 
+    def _raster_files(self):
+        """Committed CMYK masters are ``.tif``. ``*.jpg`` is gitignored, so a JPEG is checked only when present."""
+        found = []
+        for stem in ("lived_scenography_cmyk", "site_context_cmyk"):
+            tif_name = f"{stem}.tif"
+            jpg_name = f"{stem}.jpg"
+            self.assertTrue(
+                os.path.isfile(os.path.join(self.assets_dir, tif_name)),
+                f"Missing raster asset: {tif_name}",
+            )
+            found.append(tif_name)
+            if os.path.isfile(os.path.join(self.assets_dir, jpg_name)):
+                found.append(jpg_name)
+        return found
+
     def test_01_svg_assets_valid_xml_and_dimensions(self):
         """Verify all SVG assets parse as valid XML with root <svg> and dimensions/viewBox."""
         svg_files = ["millwork_reveal_1_5.svg", "spatial_plan_1_100.svg", "wall_section_1_20.svg"]
@@ -426,27 +462,14 @@ class TestAssetIntegrity(unittest.TestCase):
 
     def test_03_raster_assets_cmyk_color_mode(self):
         """Verify all raster images are strictly in CMYK color mode."""
-        raster_files = [
-            "lived_scenography_cmyk.jpg",
-            "lived_scenography_cmyk.tif",
-            "site_context_cmyk.jpg",
-            "site_context_cmyk.tif"
-        ]
-        for fname in raster_files:
+        for fname in self._raster_files():
             p = os.path.join(self.assets_dir, fname)
-            self.assertTrue(os.path.isfile(p), f"Missing raster asset: {fname}")
             with Image.open(p) as img:
                 self.assertEqual(img.mode, "CMYK", f"{fname} is in mode {img.mode}, expected CMYK")
 
     def test_04_raster_assets_resolution_dpi_ge_300(self):
         """Verify all raster images have resolution >= 300 DPI."""
-        raster_files = [
-            "lived_scenography_cmyk.jpg",
-            "lived_scenography_cmyk.tif",
-            "site_context_cmyk.jpg",
-            "site_context_cmyk.tif"
-        ]
-        for fname in raster_files:
+        for fname in self._raster_files():
             p = os.path.join(self.assets_dir, fname)
             with Image.open(p) as img:
                 dpi = img.info.get("dpi")
@@ -457,13 +480,7 @@ class TestAssetIntegrity(unittest.TestCase):
 
     def test_05_raster_assets_tac_within_limits(self):
         """Verify all raster images have peak Total Area Coverage (TAC) <= 320%."""
-        raster_files = [
-            "lived_scenography_cmyk.jpg",
-            "lived_scenography_cmyk.tif",
-            "site_context_cmyk.jpg",
-            "site_context_cmyk.tif"
-        ]
-        for fname in raster_files:
+        for fname in self._raster_files():
             p = os.path.join(self.assets_dir, fname)
             with Image.open(p) as img:
                 arr = np.array(img, dtype=np.float32)
