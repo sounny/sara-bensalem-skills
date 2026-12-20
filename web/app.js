@@ -267,6 +267,41 @@ const GRILL_PRESETS = {
   render: "A luxury private villa in the hills documented through photorealistic Lumion and Midjourney renders, highlighting atmospheric sunset lighting, mood boards, and textured materiality."
 };
 
+// Reliable clipboard copy: prefers the async Clipboard API and falls back to a
+// temporary off-screen <textarea> + execCommand('copy') when it is unavailable
+// or denied (e.g. insecure HTTP preview, sandboxed iframe, strict permissions).
+function copyTextToClipboard(text) {
+  const value = text == null ? '' : String(text);
+  const fallbackCopy = () => new Promise((resolve, reject) => {
+    let textarea = null;
+    try {
+      textarea = document.createElement('textarea');
+      textarea.value = value;
+      textarea.setAttribute('readonly', '');
+      textarea.setAttribute('aria-hidden', 'true');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '0';
+      textarea.style.left = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, value.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      textarea = null;
+      if (ok) resolve();
+      else reject(new Error('Clipboard copy failed'));
+    } catch (err) {
+      if (textarea && textarea.parentNode) textarea.parentNode.removeChild(textarea);
+      reject(err);
+    }
+  });
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    return navigator.clipboard.writeText(value).catch(() => fallbackCopy());
+  }
+  return fallbackCopy();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // 1. MISTRAL / ANTIGRAVITY ANIMATED DRAFTING CANVAS & CLICK-TO-DRAFT
@@ -443,14 +478,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
       if (!codeEl) return;
-      navigator.clipboard.writeText(codeEl.textContent).then(() => {
+      copyTextToClipboard(codeEl.textContent).then(() => {
         copyLabel.textContent = "Copied!";
         copyBtn.className = "px-4 py-2 rounded-lg bg-stone-700 text-white font-mono font-bold text-xs transition flex items-center gap-2 self-start sm:self-auto";
         setTimeout(() => {
           copyLabel.textContent = "Copy Snippet";
           copyBtn.className = "px-4 py-2 rounded-lg bg-studio-graphite hover:bg-black text-white font-mono font-bold text-xs transition flex items-center gap-2 self-start sm:self-auto shadow-xs";
         }, 2000);
-      });
+      }).catch(() => {});
     });
   }
 
@@ -1476,9 +1511,21 @@ document.addEventListener('DOMContentLoaded', () => {
               <span class="text-[10px] text-studio-textMuted">${p.role}</span>
             </div>
           </div>
-          <code class="text-[10px] font-bold text-studio-textPrimary px-1.5 py-0.5 rounded bg-white border border-studio-border cursor-pointer hover:bg-studio-subtle" onclick="navigator.clipboard.writeText('${p.hex}')" title="Click to copy hex">${p.hex}</code>
+          <button type="button" class="swatch-copy-btn text-[10px] font-bold text-studio-textPrimary px-1.5 py-0.5 rounded bg-white border border-studio-border cursor-pointer hover:bg-studio-subtle" data-hex="${p.hex}" aria-label="Copy hex color ${p.hex}" title="Click to copy hex">${p.hex}</button>
         </div>
       `).join('');
+      lookSwatches.querySelectorAll('.swatch-copy-btn').forEach(swatchBtn => {
+        swatchBtn.addEventListener('click', () => {
+          const hex = swatchBtn.getAttribute('data-hex');
+          copyTextToClipboard(hex).then(() => {
+            swatchBtn.textContent = "Copied!";
+            clearTimeout(swatchBtn._swatchCopyTimer);
+            swatchBtn._swatchCopyTimer = setTimeout(() => {
+              swatchBtn.textContent = hex;
+            }, 1500);
+          }).catch(() => {});
+        });
+      });
     }
   }
 
@@ -1502,12 +1549,12 @@ document.addEventListener('DOMContentLoaded', () => {
         typography: l.typography,
         color_palette: l.palette
       };
-      navigator.clipboard.writeText(JSON.stringify(payload, null, 2)).then(() => {
+      copyTextToClipboard(JSON.stringify(payload, null, 2)).then(() => {
         if (copyLookLabel) copyLookLabel.textContent = "Copied Config!";
         setTimeout(() => {
           if (copyLookLabel) copyLookLabel.textContent = "Copy Design Palette";
         }, 2000);
-      });
+      }).catch(() => {});
     });
   }
 
@@ -1571,7 +1618,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const label = btn.querySelector('.prompt-btn-label');
       if (!prompt) return;
 
-      navigator.clipboard.writeText(prompt).then(() => {
+      copyTextToClipboard(prompt).then(() => {
         if (label) label.textContent = "✓ Prompt Copied!";
         btn.classList.add('bg-studio-graphite', 'text-white');
         btn.classList.remove('bg-white', 'text-studio-textSecondary');
@@ -1581,7 +1628,7 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.classList.remove('bg-studio-graphite', 'text-white');
           btn.classList.add('bg-white', 'text-studio-textSecondary');
         }, 2000);
-      });
+      }).catch(() => {});
     });
   });
 
@@ -1803,7 +1850,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (copyOrchestratorBtn) {
     copyOrchestratorBtn.addEventListener('click', () => {
       const cmd = 'python skills/portfolio-monograph/scripts/orchestrate_case_study.py --title "Pavillon Tectonique" --output-dir my_case_study';
-      navigator.clipboard.writeText(cmd).then(() => {
+      copyTextToClipboard(cmd).then(() => {
         const lbl = document.getElementById('orchestrator-cli-lbl');
         if (lbl) {
           lbl.textContent = '✓ Command Copied!';
@@ -1811,7 +1858,7 @@ document.addEventListener('DOMContentLoaded', () => {
             lbl.textContent = 'Copy CLI Orchestrator Command';
           }, 2000);
         }
-      });
+      }).catch(() => {});
     });
   }
 
