@@ -45,7 +45,7 @@
       "vulnerability_detected": "Absence of buildable 1:20 drawing leaves technical competence unverified.",
       "redline_fix": "Include a dedicated 1:20 wall section spread with material callouts, EPDM flashing, and dimension chains.",
       "severity": "CRITICAL",
-      "remediation_command": "python \"C:\\Users\\sounn\\.gemini\\config\\skills\\constructive-detail\\scripts\\wall_section_builder.py\" --output wall_section_1_20.svg"
+      "remediation_command": "python3 skills/constructive-detail/scripts/wall_section_builder.py --output wall_section_1_20.svg"
     },
     {
       "persona": "environmental",
@@ -54,7 +54,7 @@
       "vulnerability_detected": "Unprotected large-span glazing risks extreme summer solar overheating.",
       "redline_fix": "Integrate deep vertical exterior louvers or dynamic solar shading with calculated overhang depth D = H / tan(altitude).",
       "severity": "MODERATE",
-      "remediation_command": "python \"C:\\Users\\sounn\\.gemini\\config\\skills\\bioclimatic-flows\\scripts\\bioclimatic_calculator.py\" --zone temperate_strasbourg --output bioclimatic_plate.svg"
+      "remediation_command": "python3 skills/bioclimatic-flows/scripts/bioclimatic_calculator.py --zone temperate_strasbourg --output bioclimatic_plate.svg"
     },
     {
       "persona": "visual_curator",
@@ -63,7 +63,7 @@
       "vulnerability_detected": "Lack of columnar grid discipline creates cognitive friction and visual vibration.",
       "redline_fix": "Snap all drawing viewports, captions, and Project Passports to a strict 12-column modular Swiss grid with 16px gutters.",
       "severity": "MODERATE",
-      "remediation_command": "python \"C:\\Users\\sounn\\.gemini\\config\\skills\\spatial-stitch\\scripts\\spatial_stitch.py\" generate --archetype THE_CONSTRUCTIVE_PROOF --output swiss_grid_spread.svg"
+      "remediation_command": "python3 skills/spatial-stitch/scripts/spatial_stitch.py generate --archetype THE_CONSTRUCTIVE_PROOF --output swiss_grid_spread.svg"
     }
   ],
   "defense_remedies": [

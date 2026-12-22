@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pavillon Tectonique — Master Architectural Technical Dossier</title>
+  <meta name="description" content="Pavillon Tectonique — Master Architectural Technical Dossier generated with the Sara Bensalem Architectural AI Skills Suite.">
+  <link rel="canonical" href="https://skills.sarabensalem.com/plates/case_study_dossier.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <style>
     :root {
       --bg: #07090e;
@@ -312,9 +316,178 @@
       border-top: 1px solid var(--card-border);
       padding-top: 20px;
     }
+
+    /* Visitor utility bar: back link + print */
+    .utility-bar {
+      max-width: 1400px;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .utility-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .utility-back:hover,
+    .utility-back:focus-visible {
+      color: var(--text);
+      border-color: var(--card-border-hover);
+    }
+    .utility-print {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .footer a:hover,
+    .footer a:focus-visible {
+      text-decoration: underline;
+    }
+
+    /* Print / Save PDF: white page, dark text, every plate visible */
+    @media print {
+      @page { margin: 12mm; }
+      :root {
+        --bg: #ffffff;
+        --card-bg: #ffffff;
+        --card-border: #cbd5e1;
+        --text: #0f172a;
+        --text-muted: #334155;
+        --accent: #0369a1;
+        --emerald: #047857;
+        --amber: #b45309;
+        --rose: #be123c;
+      }
+      html, body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        min-height: 0;
+      }
+      .no-print,
+      .utility-bar,
+      .nav-tabs,
+      .tabs,
+      .tab-btn,
+      .btn,
+      .plate-actions {
+        display: none !important;
+      }
+      .header,
+      .metrics-bar,
+      .main-container,
+      .footer {
+        max-width: none;
+      }
+      .score-badge,
+      .metric-card,
+      .main-container {
+        background: #ffffff !important;
+        backdrop-filter: none;
+        box-shadow: none;
+      }
+      .main-container {
+        border: none;
+        padding: 0;
+        min-height: 0;
+      }
+      .badge-sb {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .plate-panel,
+      .plate-panel.active {
+        display: block !important;
+        animation: none !important;
+        break-before: page;
+        page-break-before: always;
+      }
+      .plate-panel:first-of-type {
+        break-before: auto;
+        page-break-before: auto;
+      }
+      .plate-panel h2,
+      .probe-card h4 {
+        color: #0f172a !important;
+      }
+      .svg-viewport {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1;
+        max-height: none !important;
+        overflow: visible !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .svg-viewport svg {
+        max-height: none !important;
+      }
+      .audit-grid {
+        grid-template-columns: 1fr;
+      }
+      .audit-section {
+        background: #ffffff !important;
+        border-color: #cbd5e1;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .audit-section h3 {
+        color: #0369a1 !important;
+      }
+      .dimension-row {
+        border-bottom-color: #e2e8f0;
+      }
+      .dimension-bar,
+      .dimension-fill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .dimension-bar {
+        background: #e2e8f0;
+      }
+      .probe-card,
+      .probe-card.critical {
+        background: #f8fafc !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .probe-card code {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #e2e8f0;
+      }
+      .footer {
+        color: #334155;
+      }
+      .footer a {
+        color: #0369a1;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <div class="utility-bar no-print">
+    <a class="utility-back" href="/">&#8592; Back to Sara Bensalem Skills</a>
+    <button type="button" class="btn utility-print" onclick="window.print()">Print / Save PDF</button>
+  </div>
 
   <header class="header">
     <div class="brand">
@@ -1240,21 +1413,21 @@
             <h4>[constructive_lead &bull; CRITICAL] Constructive Detailing</h4>
             <p><strong>Probe:</strong> You have impressive 3D perspectives, but where is your 1:20 constructive proof? How does the facade envelope meet the ground plane?</p>
             <p><strong>Directive:</strong> Include a dedicated 1:20 wall section spread with material callouts, EPDM flashing, and dimension chains.</p>
-            <code>python &quot;C:\Users\sounn\.gemini\config\skills\constructive-detail\scripts\wall_section_builder.py&quot; --output wall_section_1_20.svg</code>
+            <code>python3 skills/constructive-detail/scripts/wall_section_builder.py --output wall_section_1_20.svg</code>
           </div>
         
           <div class="probe-card moderate">
             <h4>[environmental &bull; MODERATE] Environmental Performance</h4>
             <p><strong>Probe:</strong> You have expansive glazing on the western facade. What is your calculated Solar Heat Gain Coefficient (SHGC), and how do you mitigate late-afternoon solar heat gain?</p>
             <p><strong>Directive:</strong> Integrate deep vertical exterior louvers or dynamic solar shading with calculated overhang depth D = H / tan(altitude).</p>
-            <code>python &quot;C:\Users\sounn\.gemini\config\skills\bioclimatic-flows\scripts\bioclimatic_calculator.py&quot; --zone temperate_strasbourg --output bioclimatic_plate.svg</code>
+            <code>python3 skills/bioclimatic-flows/scripts/bioclimatic_calculator.py --zone temperate_strasbourg --output bioclimatic_plate.svg</code>
           </div>
         
           <div class="probe-card moderate">
             <h4>[visual_curator &bull; MODERATE] Visual Communication &amp; Grid</h4>
             <p><strong>Probe:</strong> Your page layout appears chaotic and ungrounded. What modular grid system (8, 12, or 16 columns) governs your margins, baselines, and image viewports?</p>
             <p><strong>Directive:</strong> Snap all drawing viewports, captions, and Project Passports to a strict 12-column modular Swiss grid with 16px gutters.</p>
-            <code>python &quot;C:\Users\sounn\.gemini\config\skills\spatial-stitch\scripts\spatial_stitch.py&quot; generate --archetype THE_CONSTRUCTIVE_PROOF --output swiss_grid_spread.svg</code>
+            <code>python3 skills/spatial-stitch/scripts/spatial_stitch.py generate --archetype THE_CONSTRUCTIVE_PROOF --output swiss_grid_spread.svg</code>
           </div>
         
         </div>
@@ -1265,7 +1438,7 @@
 
   <footer class="footer">
     <p>Sara Bensalem Architectural AI Skills Suite &bull; Strasbourg Atelier [48°35'05"N 07°45'02"E] &bull; Generated for Pavillon Tectonique</p>
-    <p style="margin-top: 4px; opacity: 0.7;">https://skills.sarabensalem.com &bull; Publication & Competition Grade Deliverables</p>
+    <p style="margin-top: 4px; opacity: 0.7;"><a href="/">https://skills.sarabensalem.com</a> &bull; Publication & Competition Grade Deliverables</p>
   </footer>
 
   <script>
